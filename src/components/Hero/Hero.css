@@ -1,0 +1,38 @@
+.hero {
+  background-image: url(../../assets/hero-image.png);
+  height: 446px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  max-width: 100%;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.082);
+}
+
+.hero__content {
+  display: flex;
+  height: 100%;
+  z-index: 1;
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+}
+
+.hero__title {
+  font-size: 56px;
+  font-family: "M PLUS Rounded 1c";
+  font-weight: 900;
+  color: #fafafa;
+}
+.hero__body {
+  font-family: "Rufina";
+  font-weight: 700;
+  color: #fcfcfc;
+}

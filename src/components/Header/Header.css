@@ -4,6 +4,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 352px;
-  /* margin: auto; */
+  padding: 0 152px;
+  background-color: #f8f8f8;
 }
