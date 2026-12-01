@@ -10,11 +10,12 @@ export function SearchForm () {
           type="text"
           className="search-form__input"
           id="search-form"
-          placeholder="Search for a guide or destination"
+          placeholder="Where do your vibes take you?"
           
         />
-          <button className="search-form__button" type="submit">Search</button>
+          
       </label>
+      <button className="search-form__button" type="submit">Search</button>
     
     </form>)
  
