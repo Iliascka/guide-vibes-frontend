@@ -16,6 +16,7 @@
 
 .hero__content {
   display: flex;
+  max-width: 689px;
   height: 100%;
   z-index: 1;
   position: relative;
@@ -23,6 +24,12 @@
   justify-content: center;
   align-items: center;
   margin: auto;
+  margin-bottom: 41px;
+  gap: 41px;
+}
+
+.hero__content-text {
+  text-align: center;
 }
 
 .hero__title {
@@ -30,9 +37,12 @@
   font-family: "M PLUS Rounded 1c";
   font-weight: 900;
   color: #fafafa;
+  margin: 0 0 11px;
 }
+
 .hero__body {
   font-family: "Rufina";
   font-weight: 700;
   color: #fcfcfc;
+  font-size: 26px;
 }
