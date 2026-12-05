@@ -1,34 +1,43 @@
 .guide-card {
-  max-width: 280px;
-  /* padding: 0 14px; */
+  margin: auto;
+  width: 280px;
   border-radius: 8px;
-  margin: 180px;
   background-color: #fcfcfc;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.247);
 }
 
 .guide-card__cover {
-  width: 280px;
+  display: block;
+  width: 100%;
   height: 228px;
+  object-fit: cover;
 }
 
 .guide-card__header {
   position: relative;
-  margin: 0 0 16px 0;
+  margin-bottom: 16px;
 }
+
 .guide-card__photo {
-  width: 66px;
-  height: 66px;
   position: absolute;
   top: -33px;
+  width: 66px;
+  height: 66px;
+  object-fit: cover;
 }
 
 .guide-card__name {
   margin: 0 0 0 75px;
+  font-family: "Roboto", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.guide-card__container {
+  padding: 16px;
 }
 
 .guide-card__info {
@@ -36,18 +45,18 @@
   justify-content: space-between;
 }
 
-.guide-card__container {
-  padding: 16px 16px;
-}
-
 .guide-card__location {
-  margin: 0 0 16px 0;
-  /* display: flex; */
-  /* gap: 72px; */
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
-.guide-card__location-top {
+.guide-card__location-top,
+.guide-card__location-bottom {
   display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .guide-card__location-icon {
@@ -55,8 +64,10 @@
   height: 17px;
 }
 
-.guide-card__location-bottom {
-  display: flex;
+.guide-card__location-text {
+  font-family: "Roboto", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .guide-card__globe-icon {
@@ -64,26 +75,68 @@
   height: 14px;
 }
 
-.guide-card__description {
-  margin: 0 0 16px 0;
+.guide-card__globe-text {
+  font-family: "Roboto", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
 }
 
 .guide-card__rating {
   display: flex;
   flex-direction: column;
-}
-
-.guide-card__review-stars {
-  /* width: 80px; */
+  align-items: center;
 }
 
 .guide-card__review-header {
   display: flex;
+  align-items: center;
   gap: 8px;
-  margin: 0 0 6px 0;
+  margin-bottom: 6px;
+}
+
+.guide-card__rate {
+  font-family: "Roboto", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.guide-card__reviews {
+  font-family: "Roboto", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.guide-card__review-stars {
+  display: block;
+}
+
+.guide-card__description {
+  margin: 0 0 16px;
+  font-family: "Roboto", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .guide-card__footer {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+}
+
+.guide-card__footer-text {
+  font-family: "Roboto", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.guide-card__booking-btn {
+  width: 146px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ffad33;
+  font-family: "Roboto", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
 }
