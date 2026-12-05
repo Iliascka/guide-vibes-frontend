@@ -1,0 +1,89 @@
+.guide-card {
+  max-width: 280px;
+  /* padding: 0 14px; */
+  border-radius: 8px;
+  margin: 180px;
+  background-color: #fcfcfc;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.247);
+}
+
+.guide-card__cover {
+  width: 280px;
+  height: 228px;
+}
+
+.guide-card__header {
+  position: relative;
+  margin: 0 0 16px 0;
+}
+.guide-card__photo {
+  width: 66px;
+  height: 66px;
+  position: absolute;
+  top: -33px;
+}
+
+.guide-card__name {
+  margin: 0 0 0 75px;
+}
+
+.guide-card__info {
+  display: flex;
+  justify-content: space-between;
+}
+
+.guide-card__container {
+  padding: 16px 16px;
+}
+
+.guide-card__location {
+  margin: 0 0 16px 0;
+  /* display: flex; */
+  /* gap: 72px; */
+}
+
+.guide-card__location-top {
+  display: flex;
+}
+
+.guide-card__location-icon {
+  width: 14px;
+  height: 17px;
+}
+
+.guide-card__location-bottom {
+  display: flex;
+}
+
+.guide-card__globe-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.guide-card__description {
+  margin: 0 0 16px 0;
+}
+
+.guide-card__rating {
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-card__review-stars {
+  /* width: 80px; */
+}
+
+.guide-card__review-header {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 6px 0;
+}
+
+.guide-card__footer {
+  display: flex;
+  justify-content: space-between;
+}
