@@ -6,3 +6,14 @@
   max-width: 100%;
   margin: 0 auto;
 }
+
+@media screen and (max-width: 890px) {
+  .guide-card-list {
+    max-width: 592px;
+  }
+}
+@media screen and (max-width: 590px) {
+  .guide-card-list {
+    max-width: 280px;
+  }
+}
