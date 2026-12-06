@@ -5,9 +5,9 @@ const destinations = ["Athens", "Santorini", "Crete", "Rhodes", "Mykonos"];
 
 export function TopTourCard() {
   return (
-    <section className="top-tour-card">
+    <section className="top-tour-card-list">
       <h2 className="top-tour-card__title">Top Destinations</h2>
-      <ul className="top-tour-card__list">
+      <ul className="top-tour-card__list__items">
         {destinations.map((destination) => (
           <li className="top-tour-card__item" key={destination}>
             <img

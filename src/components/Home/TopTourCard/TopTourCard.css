@@ -1,5 +1,5 @@
-.top-tour-card {
-  width: 100%;
+.top-tour-card-list {
+  width: fit-content;
   max-width: 100%;
   margin: 0 auto 32px;
 }
@@ -8,11 +8,10 @@
   margin: 0 0 16px;
 }
 
-.top-tour-card__list {
+.top-tour-card__list__items {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 32px;
   max-width: 100%;
   margin: 0 auto;
   list-style: none;
@@ -47,8 +46,25 @@
   border-radius: 0px 2px 2px 0px;
 }
 
+@media screen and (max-width: 1225px) {
+  .top-tour-card-list {
+    max-width: 904px;
+  }
+}
+
+@media screen and (max-width: 921px) {
+  .top-tour-card-list {
+    max-width: 592px;
+  }
+}
+
 @media screen and (max-width: 590px) {
-  .top-tour-card__list {
-    justify-content: center;
+  .top-tour-card-list {
+    max-width: 468px;
+  }
+}
+@media screen and (max-width: 590px) {
+  .top-tour-card-list {
+    max-width: 218px;
   }
 }
