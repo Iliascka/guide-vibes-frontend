@@ -1,12 +1,12 @@
 import "./Home.css";
 import { GuideCardList } from "../GuideCardList/GuideCardList";
-import { TopTourCard } from "./TopTourCard/TopTourCard";
+import { TopDestinations } from "./TopDestinations/TopDestinations";
 
 export function Home(){
     return (
         <section className="home">
             <div className="home__content">
-                <TopTourCard/>
+                <TopDestinations/>
                 <GuideCardList/>
             </div>
         </section>
