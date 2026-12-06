@@ -1,14 +1,14 @@
-.top-destinations {
+.top-destinations-list {
   width: fit-content;
   max-width: 100%;
-  margin: 0 auto 32px;
+  margin: 0 auto;
 }
 
 .top-destinations__title {
   margin: 0 0 16px;
 }
 
-.top-destinations__list {
+.top-destinations-list__items {
   display: flex;
   flex-wrap: wrap;
   gap: 32px;
@@ -47,24 +47,24 @@
 }
 
 @media screen and (max-width: 1225px) {
-  .top-destinations {
+  .top-destinations-list {
     max-width: 904px;
   }
 }
 
 @media screen and (max-width: 921px) {
-  .top-destinations {
+  .top-destinations-list {
     max-width: 592px;
   }
 }
 
 @media screen and (max-width: 590px) {
-  .top-destinations {
+  .top-destinations-list {
     max-width: 468px;
   }
 }
 @media screen and (max-width: 590px) {
-  .top-destinations {
+  .top-destinations-list {
     max-width: 218px;
   }
 }
