@@ -4,7 +4,7 @@ import { GuideCard } from "../GuideCard/GuideCard";
     export function GuideCardList(){
     return (
         <section className="guide-card-list">
-            <h2 className="guide-card-list__name">Guides</h2>
+            <h2 className="guide-card-list__title">Guides</h2>
         <ul className="guide-card-list__items">
            
 <GuideCard/>

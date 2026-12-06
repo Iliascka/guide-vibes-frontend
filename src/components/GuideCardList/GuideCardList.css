@@ -12,8 +12,12 @@
   margin: 0 auto;
 }
 
-.guide-card-list__name {
+.guide-card-list__title {
   margin: 0 0 16px 0;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  color: #000000;
 }
 
 @media screen and (max-width: 1220px) {

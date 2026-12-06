@@ -11,11 +11,9 @@ const inspirationCards = [
     ]
 
 export function Inspiration(){
-    
-
     return(
         <section className="inspiration-list">
-            <h2 className="inspiration__title">Inspiration</h2>
+            <h2 className="inspiration-list__title">Inspiration</h2>
             <ul className="inspiration-list__items">
                { inspirationCards.map((item)=>{
                     return <li key={item.name} className="inspiration-list__card">
