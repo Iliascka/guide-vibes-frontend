@@ -1,0 +1,10 @@
+.home {
+  width: 100%;
+}
+
+.home__content {
+  max-width: 1218px;
+  width: 100%;
+  align-items: center;
+  margin: auto;
+}

@@ -1,6 +1,4 @@
-
 import "./GuideCard.css";
-
 import locationIcon from "../../assets/location-icon.svg";
 import globeIcon from "../../assets/globe-icon.svg";
 import guidePhoto from "../../assets/guide-photo.png";
@@ -9,7 +7,7 @@ import reviewStars from "../../assets/review-stars.svg";
 
 export function GuideCard() {
   return (
-    <li className="guide-card">
+<li className="guide-card">
       <article>
         <img
           src={guideCover}
@@ -86,5 +84,6 @@ export function GuideCard() {
         </div>
       </article>
     </li>
+
   );
 }

@@ -1,5 +1,4 @@
 .guide-card {
-  margin: auto;
   width: 280px;
   border-radius: 8px;
   background-color: #fcfcfc;
@@ -7,6 +6,7 @@
   display: flex;
   flex-direction: column;
   box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.247);
+  margin: 0;
 }
 
 .guide-card__cover {

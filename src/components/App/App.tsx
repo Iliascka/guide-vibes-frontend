@@ -2,7 +2,7 @@ import "./App.css"
 import {Routes,Route} from "react-router-dom";
 import {Header} from "../Header/Header"
 import {Hero} from "../Hero/Hero";
-import { GuideCard } from "../GuideCard/GuideCard";
+import { Home } from "../Home/Home";
 
 
 
@@ -10,7 +10,7 @@ export function App(){
   return(<div className="page">
      <Header/>
      <Hero/>
-     <GuideCard/>
+     <Home/>
 
 
     <Routes>
