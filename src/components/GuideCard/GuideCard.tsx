@@ -5,13 +5,30 @@ import guidePhoto from "../../assets/guide-photo.png";
 import guideCover from "../../assets/guide-cover.png";
 import reviewStars from "../../assets/review-stars.svg";
 
-export function GuideCard() {
+
+export interface Guide{
+  name:string;
+  location:string;
+  languages:string[];
+  description:string;
+  hourlyRate:number;
+  cover:string;
+  profilePhoto:string
+}
+
+interface GuideCardProps{
+  guide:Guide;
+}
+
+
+
+export function GuideCard({guide}:GuideCardProps) {
   return (
 <li className="guide-card">
       <article>
         <img
           src={guideCover}
-          alt=""
+          alt="cover-image"
           className="guide-card__cover"
         />
 
@@ -22,7 +39,7 @@ export function GuideCard() {
             className="guide-card__photo"
           />
 
-          <h3 className="guide-card__name">Nancy</h3>
+          <h3 className="guide-card__name">{guide.name}</h3>
         </header>
 
         <div className="guide-card__container">
@@ -31,20 +48,20 @@ export function GuideCard() {
               <div className="guide-card__location-top">
                 <img
                   src={locationIcon}
-                  alt=""
+                  alt="location-icon"
                   className="guide-card__location-icon"
                 />
-                <p className="guide-card__location-text">Athens</p>
+                <p className="guide-card__location-text">{guide.location}</p>
               </div>
 
               <div className="guide-card__location-bottom">
                 <img
                   src={globeIcon}
-                  alt=""
+                  alt="globe-icon"
                   className="guide-card__globe-icon"
                 />
                 <p className="guide-card__globe-text">
-                  English, Greek
+                   {guide.languages.map((item)=>item).join(", ")}
                 </p>
               </div>
             </div>
@@ -64,14 +81,13 @@ export function GuideCard() {
           </div>
 
           <p className="guide-card__description">
-            I keep things simple: good company, cool places, and some fun
-            along the way.
+           {guide.description}
           </p>
 
           <footer className="guide-card__footer">
             <p className="guide-card__footer-text">
               From <br />
-              €40.00/hour
+              €{guide.hourlyRate.toFixed(2)}/hour
             </p>
 
             <button

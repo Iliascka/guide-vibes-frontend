@@ -13,11 +13,12 @@ export function Footer() {
 <footer className="footer">
 <div className="footer__content">
     <div className="footer__header">
-        <img src={youtubeIcon} alt="youtube-icon" className="footer__header-icon" />
-        <img src={whatsAppIcon} alt="whatsApp-icon" className="footer__header-icon" />
-        <img src={xIcon} alt="x-icon" className="footer__header-icon" />
+        <img  src={youtubeIcon} alt="youtube-icon" className="footer__header-icon" />
+        <img  src={whatsAppIcon} alt="whatsApp-icon" className="footer__header-icon" />
+        <img  src={xIcon} alt="x-icon" className="footer__header-icon" />
         <img src={instaIcon} alt="insta-icon" className="footer__header-icon" />
     </div>
+    <div className="footer__main">
     <div className="footer__info">
            <div className="footer__logo">
             <img src={guideVibesLogo} alt="guide-vibes-logo" className="footer__logo-img" />
@@ -47,11 +48,14 @@ export function Footer() {
                             <img src={appStoreIcon} alt="appStore-icon" className="footer__column_c-img" />
                 </li>
             </ul>
-            <p className="footer__column_c-signature"> &copy; 2026 Guide Vibes. All rights reserved</p>
+           
         </div>
-     
+
     </div>
+      <p className="footer__column_c-signature"> &copy; 2026 Guide Vibes. All rights reserved</p></div>
+  
 </div>
+      
 </footer>
 )
 }
