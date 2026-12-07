@@ -1,8 +1,12 @@
-/* .inspiration-list {
-} */
+.inspiration-list {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
 
 .inspiration-list__items {
   display: flex;
+  flex-wrap: wrap;
   gap: 32px;
 }
 
@@ -40,4 +44,40 @@
   left: 8px;
   border-radius: 16px;
   border: none;
+}
+
+@media screen and (max-width: 1220px) {
+  .inspiration-list__card {
+    width: 434px;
+  }
+
+  .inspiration-list__items {
+    width: 904px;
+  }
+}
+
+@media screen and (max-width: 921px) {
+  .inspiration-list__card {
+    position: relative;
+    width: 594px;
+    height: 247px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.247);
+  }
+
+  .inspiration-list__items {
+    max-width: 592px;
+  }
+}
+
+@media screen and (max-width: 590px) {
+  .inspiration-list__items {
+    max-width: 280px;
+  }
+
+  .inspiration-list__btn {
+    left: 70px;
+    right: 70px;
+  }
 }
