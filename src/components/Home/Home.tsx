@@ -5,12 +5,12 @@ import { Inspiration } from "./InspirationCards/InspirationCards";
 
 export function Home(){
     return (
-        <section className="home">
+        <main className="home">
             <div className="home__content">
                 <TopDestinations/>
                 <GuideCardList/>
                 <Inspiration/>
             </div>
-        </section>
+        </main>
     )
 }
