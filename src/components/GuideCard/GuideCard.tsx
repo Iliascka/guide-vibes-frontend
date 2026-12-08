@@ -8,6 +8,7 @@ import reviewStars from "../../assets/review-stars.svg";
 
 export interface Guide{
   name:string;
+  id:number;
   location:string;
   languages:string[];
   description:string;
@@ -27,14 +28,14 @@ export function GuideCard({guide}:GuideCardProps) {
 <li className="guide-card">
       <article>
         <img
-          src={guideCover}
+          src={guide.cover}
           alt="cover-image"
           className="guide-card__cover"
         />
 
         <header className="guide-card__header">
           <img
-            src={guidePhoto}
+            src={guide.profilePhoto}
             alt="Nancy, local guide"
             className="guide-card__photo"
           />
