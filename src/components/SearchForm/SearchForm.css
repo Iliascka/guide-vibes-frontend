@@ -11,6 +11,11 @@
   box-shadow: 0px 4px 16px rgba(0, 0, 0, 0);
 }
 
+.search-form--small {
+  max-width: 432px;
+  width: 100%;
+}
+
 .search-form__label {
   width: 100%;
   display: flex;
@@ -33,6 +38,12 @@
   padding: 0 16px;
   outline: none;
 }
+
+.search-form__input--small {
+  font-size: 16px;
+  height: 50px;
+}
+
 .search-form__input::placeholder {
   color: rgba(66, 66, 66, 0.705);
 }
@@ -45,10 +56,14 @@
   width: 32px;
   height: 32px;
 }
+.search-form__icon--small {
+  width: 24px;
+  height: 24px;
+}
 
 .search-form__button {
   font-family: "Roboto";
-  font-weight: 500;
+  font-weight: 400;
   font-size: 18px;
   color: #fcfcfc;
   padding: 16px 32px;
@@ -56,6 +71,12 @@
   border: none;
   background-color: #298ad4;
   cursor: pointer;
+  letter-spacing: 0.5px;
+}
+
+.search-form__button--small {
+  padding: 13px 22px;
+  font-size: 14px;
 }
 
 .search-form__button:hover {

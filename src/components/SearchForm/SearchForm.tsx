@@ -1,21 +1,28 @@
 import searchIcon from "../../assets/search-icon.svg"
 import "./SearchForm.css"
 
-export function SearchForm () {
+
+interface SearchFormProps {
+  size?: "default" | "small";
+}
+
+
+
+export function SearchForm ({size = "default"}:SearchFormProps) {
     return(   
-    <form className="search-form">
+    <form className={`search-form search-form--${size}`}>
          <label htmlFor="search-form" className="search-form__label">
-             <img className="search-form__icon" src={searchIcon} alt="search-icon" />
+             <img className={`search-form__icon search-form__icon--${size}`} src={searchIcon} alt="search-icon" />
         <input
           type="text"
-          className="search-form__input"
+          className={`search-form__input search-form__input--${size}`}
           id="search-form"
           placeholder="Where do your vibes take you?"
           
         />
           
       </label>
-      <button className="search-form__button" type="submit">Search</button>
+      <button className={`search-form__button search-form__button--${size}` }type="submit">Search</button>
     
     </form>)
  

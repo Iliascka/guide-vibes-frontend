@@ -1,8 +1,6 @@
 import "./GuideCard.css";
 import locationIcon from "../../assets/location-icon.svg";
 import globeIcon from "../../assets/globe-icon.svg";
-import guidePhoto from "../../assets/guide-photo.png";
-import guideCover from "../../assets/guide-cover.png";
 import reviewStars from "../../assets/review-stars.svg";
 
 
