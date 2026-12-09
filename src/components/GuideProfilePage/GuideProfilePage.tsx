@@ -1,6 +1,59 @@
-import { Header } from "../Header/Header";
+import { GuideCard } from "../GuideCard/GuideCard";
+import { GuideCardList } from "../GuideCardList/GuideCardList";
+import artIcon from "../../assets/activity-icons/art-icon.svg";
+import cultureIcon from "../../assets/activity-icons/culture-icon.svg";
+import explorationIcon from "../../assets/activity-icons/exploration-icon.svg";
+import foodIcon from "../../assets/activity-icons/food-icon.svg";
+import nightlifeIcon from "../../assets/activity-icons/nightlife-icon.svg";
+import pickUpIcon from "../../assets/activity-icons/pick-up-icon.svg";
+import shoppingIcon from "../../assets/activity-icons/shopping-icon.svg";
+import sportsIcon from "../../assets/activity-icons/sports-icon.svg";
+import tanslationIcon from "../../assets/activity-icons/tanslation-icon.svg";
+import theatreIcon from "../../assets/activity-icons/theatre'-icon.svg";
+
+const guideProfile = {name:"Nancy",
+    id:1,location:"Athens",
+  description:"I keep things simple: good company, cool places, and some fun along the way.",
+  hourlyRate:40,
+  languages:["English","Spanish"],
+  cover:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGZNqMB2cz3EPbvGGQRVQ9ihHBHvU7MzukKW4BbnLxrvt160SJ3LgtrfyX&s=10",
+  profilePhoto:"https://images.unsplash.com/photo-1739133783169-364d7fc3d77a?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+}
+
+const profileContent = [
+  { text: "Translation & Interpretation", icon: tanslationIcon },
+  { text: "Pick-up & Driving Tours", icon: pickUpIcon },
+  { text: "Shopping", icon: shoppingIcon },
+  { text: "Nightlife & Bars", icon: nightlifeIcon },
+  { text: "Food & Restaurant", icon: foodIcon },
+  { text: "Art & Museums", icon: artIcon },
+  { text: "Sports & Recreation", icon: sportsIcon },
+  { text: "History & Culture", icon: cultureIcon },
+  { text: "Exploration & Sightseeing", icon: explorationIcon },
+  { text: "Theatre & Live Performances", icon: theatreIcon },
+];
+
 export function GuideProfilePage(){
     return(
-      "Hello"
+    <main className="guide-profile">
+        <section className="guide-profile__overview">
+      <GuideCard guide={guideProfile} variant="profile"/>
+      <div className="guide-profile__content">
+        <h2 className="guide-profile__title"></h2>
+        <p className="guide-profile__description"></p>
+        <div className="guide-profile__activities">
+            <ul className="guide-profile__activity-items">
+           { profileContent.map((item)=><li className="guide-profile__activity-item">
+            <p className="guide-profile__activity-name">{item.text}</p>
+                <img src={item.icon} alt="activity-icon" className="guide-profile__activity-icon" />
+            </li>)}
+            </ul>
+        </div>
+      </div>
+      </section>
+      <section className="guide-profile__galerry"></section>
+      <section className="guide-profile__reviews"></section>
+    
+      </main>
     );
 }

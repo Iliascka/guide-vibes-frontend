@@ -13,15 +13,17 @@ export interface Guide{
   hourlyRate:number;
   cover:string;
   profilePhoto:string
+  
 }
 
 interface GuideCardProps{
   guide:Guide;
+  variant?: "default" | "profile"
 }
 
 
 
-export function GuideCard({guide}:GuideCardProps) {
+export function GuideCard({guide,variant="default",}:GuideCardProps) {
   return (
 <li className="guide-card">
       <article>
