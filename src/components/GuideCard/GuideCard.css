@@ -39,7 +39,31 @@
 }
 
 .guide-card__container {
-  padding: 16px;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 207px;
+  gap: 16px;
+}
+
+.guide-card__description {
+  color: #222222;
+  font-family: "Roboto", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  overflow: hidden;
+  height: 57px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.guide-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* margin-top: auto; */
 }
 
 .guide-card__info {
@@ -48,10 +72,9 @@
 }
 
 .guide-card__location {
-  margin-bottom: 16px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 8px;
 }
 
 .guide-card__location-top,
@@ -61,16 +84,19 @@
   gap: 4px;
 }
 
+.guide-card__location-bottom {
+  align-items: flex-start;
+}
+
 .guide-card__location-icon {
   width: 14px;
   height: 17px;
 }
 
 .guide-card__location-text {
+  font-size: 14px;
   color: #222222;
-
   font-family: "Roboto", sans-serif;
-  font-size: 16px;
   font-weight: 500;
 }
 
@@ -96,11 +122,12 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 6px;
+  color: #222222be;
 }
 
 .guide-card__rate {
   font-family: "Roboto", sans-serif;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
 }
 
@@ -108,25 +135,10 @@
   font-family: "Roboto", sans-serif;
   font-size: 14px;
   font-weight: 400;
-  color: #222222;
 }
 
 .guide-card__review-stars {
   display: block;
-}
-
-.guide-card__description {
-  color: #222222;
-  margin: 0 0 16px;
-  font-family: "Roboto", sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-}
-
-.guide-card__footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
 }
 
 .guide-card__footer-text {

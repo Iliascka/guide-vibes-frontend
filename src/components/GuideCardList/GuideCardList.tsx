@@ -26,7 +26,7 @@ id:2,
     id:3,
     location: "Rhodes",
     description:
-      "History, great food, and unforgettable walks. Let me show you Rome through the eyes of a local.",
+      "History, great food, and unforgettable walks. Let me show you Rome through the eyes of a local.History, great food, and unforgettable walks. Let me show you Rome through the eyes of a local.S",
     hourlyRate: 50,
     languages: ["English", "Italian"],
    cover:"https://images.unsplash.com/photo-1563789031959-4c02bcb41319?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
