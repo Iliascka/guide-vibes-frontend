@@ -10,6 +10,7 @@ import shoppingIcon from "../../assets/activity-icons/shopping-icon.svg";
 import sportsIcon from "../../assets/activity-icons/sports-icon.svg";
 import tanslationIcon from "../../assets/activity-icons/tanslation-icon.svg";
 import theatreIcon from "../../assets/activity-icons/theatre'-icon.svg";
+import { TourGallery } from "./TourGallery/TourGallery";
 
 const guideProfile = {name:"Nancy",
     id:1,location:"Athens",
@@ -70,7 +71,7 @@ export function GuideProfilePage(){
       </section>
       <section className="guide-profile__galerry"></section>
       <section className="guide-profile__reviews"></section>
-    
+      <TourGallery/>
       </main>
     );
 }
