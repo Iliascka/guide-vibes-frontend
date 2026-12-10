@@ -1,4 +1,4 @@
-import {NavLink,useLoaderData,useLocation} from "react-router-dom";
+import {NavLink,useLocation} from "react-router-dom";
 import "./Header.css"
 import logo from "../../assets/Logo.svg";
 import profileIcon from "../../assets/profile-icon.svg";

@@ -1,5 +1,4 @@
 import { GuideCard } from "../GuideCard/GuideCard";
-import { GuideCardList } from "../GuideCardList/GuideCardList";
 import artIcon from "../../assets/activity-icons/art-icon.svg";
 import cultureIcon from "../../assets/activity-icons/culture-icon.svg";
 import explorationIcon from "../../assets/activity-icons/exploration-icon.svg";
@@ -13,7 +12,7 @@ import theatreIcon from "../../assets/activity-icons/theatre'-icon.svg";
 
 const guideProfile = {name:"Nancy",
     id:1,location:"Athens",
-  description:"I keep things simple: good company, cool places, and some fun along the way.",
+  description:"I keep things simple: good company,  cool places,  and some fun along the way.",
   hourlyRate:40,
   languages:["English","Spanish"],
   cover:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGZNqMB2cz3EPbvGGQRVQ9ihHBHvU7MzukKW4BbnLxrvt160SJ3LgtrfyX&s=10",

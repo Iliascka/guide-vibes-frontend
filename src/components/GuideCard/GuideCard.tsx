@@ -33,7 +33,7 @@ export function GuideCard({guide,variant="default",}:GuideCardProps) {
           className={`guide-card__cover guide-card__cover--${variant} `}
         />
 
-        <header className="guide-card__header">
+        <header className={`guide-card__header guide-card__header--${variant} `}>
           <img
             src={guide.profilePhoto}
             alt="Nancy, local guide"
@@ -41,12 +41,13 @@ export function GuideCard({guide,variant="default",}:GuideCardProps) {
           />
 
           <h3 className={`guide-card__name guide-card__name--${variant}`}>{guide.name}</h3>
+    {   variant === "profile" &&   <button className="guide-card__review-btn">Leave A Review</button>}
         </header>
 
         <div className={`guide-card__container guide-card__container--${variant}`}>
-          <div className="guide-card__info">
+          <div className={`guide-card__info guide-card__info--${variant}`}>
             <div className={`guide-card__location guide-card__location--${variant}`}>
-              <div className="guide-card__location-top">
+              <div className={`guide-card__location-top guide-card__location-top--${variant}`}>
                 <img
                   src={locationIcon}
                   alt="location-icon"
@@ -55,7 +56,7 @@ export function GuideCard({guide,variant="default",}:GuideCardProps) {
                 <p className={`guide-card__location-text guide-card__location-text--${variant}`}>{guide.location}</p>
               </div>
 
-              <div className="guide-card__location-bottom">
+              <div className={`guide-card__location-bottom guide-card__location-bottom--${variant}`}>
                 <img
                   src={globeIcon}
                   alt="globe-icon"
@@ -76,7 +77,7 @@ export function GuideCard({guide,variant="default",}:GuideCardProps) {
               <img
                 src={reviewStars}
                 alt=""
-                className="guide-card__review-stars"
+                className={`guide-card__review-stars guide-card__review-stars--${variant}`}
               />
             </div>
           </div>
@@ -93,7 +94,7 @@ export function GuideCard({guide,variant="default",}:GuideCardProps) {
 
             <button
               type="button"
-              className="guide-card__booking-btn"
+              className={`guide-card__booking-btn guide-card__booking-btn--${variant}`}
             >
               Book Now
             </button>
