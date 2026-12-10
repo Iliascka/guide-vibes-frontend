@@ -11,7 +11,7 @@
   flex-direction: column;
   max-width: 512px;
   gap: 24px;
-  padding: 24px 0;
+  padding: 16px 0;
 }
 
 .guide-profile__content-top {
@@ -60,4 +60,248 @@
   display: flex;
   gap: 8px;
   align-items: center;
+}
+
+@media screen and (max-width: 1220px) {
+  .guide-profile__overview {
+    gap: 32px;
+    padding: 16px;
+  }
+
+  .guide-profile__content-top {
+    gap: 16px;
+    margin: 0 0 8px 0;
+  }
+
+  .guide-profile__title {
+    font-size: 24px;
+  }
+
+  .guide-profile__description {
+    font-size: 16px;
+  }
+
+  .guide-profile__activities-title {
+    font-size: 22px;
+  }
+
+  .guide-profile__activity-item {
+    font-size: 15px;
+  }
+
+  .guide-profile__content {
+    gap: 16px;
+    width: 430px;
+  }
+
+  .guide-card--profile {
+    width: 340px;
+  }
+
+  .guide-card__cover--profile {
+    height: 240px;
+  }
+
+  .guide-card__photo--profile {
+    top: -42px;
+    width: 84px;
+    height: 84px;
+  }
+
+  .guide-card__name--profile {
+    margin: 8px 0 0 96px;
+    font-size: 28px;
+  }
+
+  .guide-card__container--profile {
+    padding: 22px 18px 16px;
+    gap: 16px;
+  }
+
+  .guide-card__location--profile {
+    gap: 8px;
+  }
+
+  .guide-card__location-top--profile,
+  .guide-card__location-bottom--profile {
+    gap: 8px;
+  }
+
+  .guide-card__location-icon--profile,
+  .guide-card__globe-icon--profile {
+    width: 20px;
+    height: 20px;
+  }
+
+  .guide-card__location-text--profile,
+  .guide-card__globe-text--profile {
+    font-size: 16px;
+  }
+
+  .guide-card__rate--profile,
+  .guide-card__reviews--profile {
+    font-size: 15px;
+  }
+
+  .guide-card__review-stars--profile {
+    width: 112px;
+  }
+
+  .guide-card__description--profile {
+    font-size: 18px;
+  }
+
+  .guide-card__footer-text--profile {
+    font-size: 16px;
+  }
+
+  .guide-card__booking-btn--profile {
+    padding: 10px 24px;
+    font-size: 18px;
+  }
+  .guide-profile__content {
+    padding: 8px 0;
+  }
+}
+
+@media screen and (max-width: 921px) {
+  .guide-profile__overview {
+    gap: 24px;
+  }
+
+  .guide-profile__title {
+    font-size: 22px;
+  }
+
+  .guide-profile__description {
+    font-size: 15px;
+  }
+
+  .guide-profile__activities-title {
+    font-size: 20px;
+  }
+
+  .guide-profile__activity-item {
+    font-size: 14px;
+  }
+
+  .guide-profile__content {
+    width: auto;
+    max-width: 412px;
+    min-width: 0;
+    padding: 8px 0;
+  }
+
+  .guide-profile__activities {
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .guide-profile__activity-items {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .guide-card--profile {
+    width: 280px;
+  }
+
+  .guide-card__cover--profile {
+    height: 228px;
+  }
+
+  .guide-card__photo--profile {
+    top: -33px;
+    width: 66px;
+    height: 66px;
+  }
+
+  .guide-card__name--profile {
+    margin: 8px 0 0 75px;
+    font-size: 16px;
+  }
+
+  .guide-card__container--profile {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .guide-card__info--profile {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .guide-card__location--profile {
+    gap: 8px;
+  }
+
+  .guide-card__location-top--profile,
+  .guide-card__location-bottom--profile {
+    gap: 4px;
+  }
+
+  .guide-card__location-icon--profile,
+  .guide-card__globe-icon--profile {
+    width: 14px;
+    height: 14px;
+  }
+
+  .guide-card__location-text--profile,
+  .guide-card__globe-text--profile,
+  .guide-card__rate--profile,
+  .guide-card__reviews--profile,
+  .guide-card__footer-text--profile {
+    font-size: 14px;
+  }
+
+  .guide-card__review-stars--profile {
+    width: 100px;
+  }
+
+  .guide-card__description--profile {
+    font-size: 16px;
+  }
+
+  .guide-card__booking-btn--profile {
+    padding: 7px 24px;
+    font-size: 16px;
+  }
+}
+
+@media screen and (max-width: 590px) {
+  .guide-profile__overview {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .guide-profile__title {
+    font-size: 18px;
+  }
+
+  .guide-profile__description {
+    font-size: 14px;
+  }
+
+  .guide-profile__activities-title {
+    font-size: 16px;
+  }
+
+  .guide-profile__content {
+    /* flex: initial; */
+    width: 100%;
+  }
+
+  .guide-profile__activities {
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .guide-profile__activity-items {
+    width: 100%;
+  }
+
+  .guide-card--profile {
+    max-width: 100%;
+    align-self: center;
+  }
 }

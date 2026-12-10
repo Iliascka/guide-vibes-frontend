@@ -41,7 +41,6 @@ export function GuideCard({guide,variant="default",}:GuideCardProps) {
           />
 
           <h3 className={`guide-card__name guide-card__name--${variant}`}>{guide.name}</h3>
-    {   variant === "profile" &&   <button className="guide-card__review-btn guide-card__review-btn--profile">Leave A Review</button>}
         </header>
 
         <div className={`guide-card__container guide-card__container--${variant}`}>
