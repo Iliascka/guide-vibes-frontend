@@ -1,4 +1,5 @@
 import { GuideCard } from "../GuideCard/GuideCard";
+import "./GuideProfilePage.css"
 import artIcon from "../../assets/activity-icons/art-icon.svg";
 import cultureIcon from "../../assets/activity-icons/culture-icon.svg";
 import explorationIcon from "../../assets/activity-icons/exploration-icon.svg";
@@ -16,8 +17,12 @@ const guideProfile = {name:"Nancy",
   hourlyRate:40,
   languages:["English","Spanish"],
   cover:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGZNqMB2cz3EPbvGGQRVQ9ihHBHvU7MzukKW4BbnLxrvt160SJ3LgtrfyX&s=10",
-  profilePhoto:"https://images.unsplash.com/photo-1739133783169-364d7fc3d77a?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-}
+  profilePhoto:"https://images.unsplash.com/photo-1739133783169-364d7fc3d77a?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  profileDescriptionA:"Nancy loves sharing the best of Athens, from its iconic landmarks to the little places that make the city special.",
+  profileDescriptionB:"Whether exploring the Acropolis, discovering local spots or enjoying the atmosphere of the city, she wants every experience to feel enjoyable and authentic. ",
+  profileDescriptionC:"Fluent in English and Spanish, Nancy keeps things simple: good company, cool places, and some fun along the way.",
+  profileTitle:"Meet Nancy, your Private Guide in Athens"
+};
 
 const profileContent = [
   { text: "Translation & Interpretation", icon: tanslationIcon },
@@ -32,19 +37,32 @@ const profileContent = [
   { text: "Theatre & Live Performances", icon: theatreIcon },
 ];
 
+
 export function GuideProfilePage(){
     return(
     <main className="guide-profile">
         <section className="guide-profile__overview">
       <GuideCard guide={guideProfile} variant="profile"/>
       <div className="guide-profile__content">
-        <h2 className="guide-profile__title"></h2>
-        <p className="guide-profile__description"></p>
+       <div className="guide-profile__content-top"><h2 className="guide-profile__title">{guideProfile.profileTitle}</h2>
+        <p className="guide-profile__description">{guideProfile.profileDescriptionA}</p>
+        <p className="guide-profile__description">{guideProfile.profileDescriptionB}</p>
+        <p className="guide-profile__description">{guideProfile.profileDescriptionC}</p></div> 
+         <h3 className="guide-profile__activities-title">Activities</h3>
         <div className="guide-profile__activities">
+         
             <ul className="guide-profile__activity-items">
-           { profileContent.map((item)=><li className="guide-profile__activity-item">
+           { profileContent.slice(0, 5).map((item)=><li className="guide-profile__activity-item">
+            <img src={item.icon} alt="activity-icon" className="guide-profile__activity-icon" />
             <p className="guide-profile__activity-name">{item.text}</p>
-                <img src={item.icon} alt="activity-icon" className="guide-profile__activity-icon" />
+                
+            </li>)}
+            </ul>
+            <ul className="guide-profile__activity-items">
+           { profileContent.slice(5, 10).map((item)=><li className="guide-profile__activity-item">
+            <img src={item.icon} alt="activity-icon" className="guide-profile__activity-icon" />
+            <p className="guide-profile__activity-name">{item.text}</p>
+                
             </li>)}
             </ul>
         </div>
