@@ -2,7 +2,6 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: 16px;
 }
 
@@ -15,7 +14,6 @@
 .tour-gallery__list {
   display: flex;
   gap: 32px;
-  overflow-x: auto;
 }
 
 .tour-gallery__item {
@@ -47,4 +45,44 @@
   font-weight: 400;
   text-align: center;
   letter-spacing: 0.8px;
+}
+
+@media screen and (max-width: 1220px) {
+  .tour-gallery__list {
+    flex-wrap: wrap;
+  }
+}
+
+@media screen and (max-width: 921px) {
+  .tour-gallery__item {
+    flex: 0 0 284px;
+    height: 236px;
+  }
+  .tour-gallery__img {
+    height: 151px;
+  }
+
+  .tour-gallery__title {
+    font-size: 20px;
+  }
+
+  .tour-gallery__text {
+    font-size: 20px;
+  }
+}
+
+@media screen and (max-width: 630px) {
+  .tour-gallery {
+    width: 284px;
+    margin: auto;
+  }
+
+  .tour-gallery__item {
+    flex-shrink: 1;
+    max-width: 100%;
+  }
+
+  .tour-gallery__list {
+    justify-content: center;
+  }
 }
