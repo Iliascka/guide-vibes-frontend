@@ -69,8 +69,7 @@ export function GuideProfilePage(){
         </div>
       </div>
       </section>
-      <section className="guide-profile__galerry"></section>
-      <section className="guide-profile__reviews"></section>
+      
       <TourGallery/>
       </main>
     );

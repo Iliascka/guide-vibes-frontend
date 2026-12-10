@@ -1,9 +1,16 @@
+.guide-profile {
+  max-width: 1216px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  padding: 32px 0;
+  gap: 32px;
+}
+
 .guide-profile__overview {
   display: flex;
   gap: 48px;
-  padding: 16px 0;
   align-items: center;
-  justify-content: center;
 }
 
 .guide-profile__content {
