@@ -1,3 +1,5 @@
+import "./ReviewCard.css";
+
 export function ReviewCard() {
   return (
     <section className="review-card">
