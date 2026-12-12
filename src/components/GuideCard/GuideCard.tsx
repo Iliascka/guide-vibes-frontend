@@ -2,6 +2,7 @@ import "./GuideCard.css";
 import locationIcon from "../../assets/location-icon.svg";
 import globeIcon from "../../assets/globe-icon.svg";
 import reviewStars from "../../assets/review-stars.svg";
+import { RatingStars } from "../GuideProfilePage/RatingStars/RatingStars";
 
 
 export interface Guide{
@@ -73,11 +74,8 @@ export function GuideCard({guide,variant="default",}:GuideCardProps) {
                 <p className={`guide-card__reviews guide-card__reviews--${variant}`}>24 Reviews</p>
               </div>
 
-              <img
-                src={reviewStars}
-                alt=""
-                className={`guide-card__review-stars guide-card__review-stars--${variant}`}
-              />
+<RatingStars rating={4} size={20}/>
+          
             </div>
           </div>
 

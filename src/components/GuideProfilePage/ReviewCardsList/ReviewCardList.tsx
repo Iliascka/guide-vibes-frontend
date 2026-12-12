@@ -1,8 +1,9 @@
-import "./ReviewCard.css";
+import "./ReviewCardList.css";
 import user1 from "../../../assets/review-users/user1.svg";
 import user2 from "../../../assets/review-users/usere2.svg";
 import user3 from "../../../assets/review-users/user3.svg";
 import user4 from "../../../assets/review-users/user4.svg";
+import { RatingStars } from "../RatingStars/RatingStars";
 
 const reviews = [
   {
@@ -35,25 +36,25 @@ const reviews = [
   },
 ];
 
-export function ReviewCard() {
+export function ReviewCardList() {
   return (
-    <section className="review-card">
-      <h2 className="review-card__title"><span className="review-card__rate">(4)</span> 4 Reviews</h2>
-      <ul className="review-card__list" >
+    <section className="review-card-list">
+      <h2 className="review-card-list__title"><span className="review-card-list__rate">(4)</span> 4 Reviews</h2>
+      <ul className="review-card-list__list" >
         {reviews.map((review) => (
-          <li className="review-card__item" key={review.id}>
-            <div className="review-card__header">
-              <div className="review-card__stars">Review Stars</div>
-              <p className="review-card__date">{review.date}</p>
+          <li className="review-card-list__item" key={review.id}>
+            <div className="review-card-list__header">
+              <div className="review-card-list__stars"><RatingStars rating={4} /></div>
+              <p className="review-card-list__date">{review.date}</p>
             </div>
-            <p className="review-card__text">“{review.description}”</p>
-            <div className="review-card__author">
+            <p className="review-card-list__text">“{review.description}”</p>
+            <div className="review-card-list__author">
               <img
-                className="review-card__author-image"
+                className="review-card-list__author-image"
                 src={review.image}
                 alt={`${review.name}'s profile`}
               />
-              <p className="review-card__author-name">{review.name}</p>
+              <p className="review-card-list__author-name">{review.name}</p>
             </div>
           </li>
         ))}
