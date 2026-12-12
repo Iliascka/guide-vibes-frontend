@@ -1,8 +1,7 @@
 import "./GuideCard.css";
 import locationIcon from "../../assets/location-icon.svg";
 import globeIcon from "../../assets/globe-icon.svg";
-import reviewStars from "../../assets/review-stars.svg";
-import { RatingStars } from "../GuideProfilePage/RatingStars/RatingStars";
+import { RatingStars } from "../RatingStars/RatingStars";
 
 
 export interface Guide{
@@ -16,13 +15,10 @@ export interface Guide{
   profilePhoto:string
 
 }
-
 interface GuideCardProps{
   guide:Guide;
   variant?: "default" | "profile";
 }
-
-
 
 export function GuideCard({guide,variant="default",}:GuideCardProps) {
   return (

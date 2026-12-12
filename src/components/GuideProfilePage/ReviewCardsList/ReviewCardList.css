@@ -1,13 +1,16 @@
 .review-card-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
+  max-width: 864px;
+  margin: 0 auto 40px;
 }
 
-.review-card-list__list {
+.review-card-list__items {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
+  justify-content: center;
 }
 
 .review-card-list__item {
@@ -78,4 +81,13 @@
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
+}
+
+.review-card__btn {
+  background-color: transparent;
+  border: none;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  color: rgb(66, 66, 66, 0.8);
 }
