@@ -2,7 +2,7 @@ import "./GuideCardList.css";
 import { GuideCard } from "../GuideCard/GuideCard";
 import type {Guide} from "../GuideCard/GuideCard"
 
-const guides: Guide[] = [{name:"Nancy",
+export const guides: Guide[] = [{name:"Nancy",
     id:1,location:"Athens",
   description:"I keep things simple: good company, cool places, and some fun along the way.",
   hourlyRate:40,

@@ -13,6 +13,7 @@ import tanslationIcon from "../../assets/activity-icons/tanslation-icon.svg";
 import theatreIcon from "../../assets/activity-icons/theatre'-icon.svg";
 import { TourGallery } from "./TourGallery/TourGallery";
 import { ReviewCardList } from "./ReviewCardsList/ReviewCardList";
+import {guides} from "../GuideCardList/GuideCardList"
 
 const guideProfile = {name:"Nancy",
     id:1,location:"Athens",
@@ -43,12 +44,16 @@ const profileContent = [
 
 export function GuideProfilePage(){
   const {id} = useParams();
+ if(!id || !Number.isInteger(id)) return <p>Guide doesn't exist</p>;
+ const guide = guides.find((guide)=> guide.id === Number(id));
+ if(!guide) return <p>Guide doesn't exist</p>;
+
 
     return(
     <main className="guide-profile">
         <section className="guide-profile__overview">
           <p>{id}</p>
-      <GuideCard guide={guideProfile} variant="profile"/>
+      <GuideCard guide={guide} variant="profile"/>
       <div className="guide-profile__content">
        <div className="guide-profile__content-top"><h2 className="guide-profile__title">{guideProfile.profileTitle}</h2>
         <p className="guide-profile__description">{guideProfile.profileDescriptionA}</p>
