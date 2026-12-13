@@ -13,8 +13,8 @@ export interface Guide{
   hourlyRate:number;
   cover:string;
   profilePhoto:string
-
 }
+
 interface GuideCardProps{
   guide:Guide;
   variant?: "default" | "profile";

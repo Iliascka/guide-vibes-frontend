@@ -5,14 +5,14 @@ import { Home } from "../Home/Home";
 import { Footer } from "../Footer/Footer";
 import { GuideProfilePage } from "../GuideProfilePage/GuideProfilePage";
 import { GuideBookingPage } from "../GuideBookingPage/GuideBookingPage";
+import { ScrollToTop } from "../ScrollToTop/ScrollToTop";
 
   <GuideBookingPage/>
 
 export function App(){
   return(<div className="page">
+    <ScrollToTop/>
      <Header/>
-     {/* <Hero/> */}
-     {/* <Home/> */}
      <Routes>
       <Route path="/" element={<Home/>}/>
       <Route path="/guide-profile/:id" element={<GuideProfilePage/>}/>
