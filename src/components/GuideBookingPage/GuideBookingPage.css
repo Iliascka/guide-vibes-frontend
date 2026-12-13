@@ -1,0 +1,220 @@
+.booking-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  font-family: "Roboto", sans-serif;
+}
+
+.booking-page__container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 592px;
+  padding: 40px 32px;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.booking-page__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0;
+}
+
+.booking-page__img {
+  display: block;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.booking-page__info {
+  color: #424242;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.booking-page__price-review-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.booking-page__price {
+  color: rgb(33, 33, 33, 0.8);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: pre-line;
+}
+.booking-page__price-unit {
+  color: rgba(66, 66, 66, 0.7);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.booking-page__review {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.booking-page__review-text {
+  color: #777777;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.booking-page__review::after {
+  content: "★★★★★";
+  color: #ffad33;
+  font-size: 20px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.booking-page__btns {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.booking-page__date-button,
+.booking-page__participants-button {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 530px;
+  min-height: 80px;
+  padding: 23px 24px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  background-color: #f7f7f7;
+  color: #212121;
+  font-family: "Roboto", sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 32px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.booking-page__date-button::before,
+.booking-page__participants-button::before {
+  content: "";
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.booking-page__date-button::before {
+  background-image: url("../../assets/booking-icons/date-icon.svg");
+}
+
+.booking-page__participants-button::before {
+  background-image: url("../../assets/booking-icons/participants-icon.svg");
+}
+
+.booking-page__chevron-icon {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 20px;
+  margin-left: auto;
+}
+
+.booking-page__date-icon,
+.booking-page__participants-icon {
+  display: none;
+}
+
+.booking-page__date-text::before {
+  content: "Date";
+}
+
+.booking-page__participants-text::before {
+  content: "Participants";
+}
+
+.booking-page__submit-btn {
+  align-self: center;
+  width: 100%;
+  max-width: 360px;
+  padding: 18px 72px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #ffad33;
+  color: #212121;
+  font-family: "Roboto", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 28px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.booking-page__date-button:focus-visible,
+.booking-page__participants-button:focus-visible,
+.booking-page__submit-btn:focus-visible {
+  outline: 2px solid #212121;
+  outline-offset: 3px;
+}
+
+@media screen and (max-width: 600px) {
+  .booking-page__container {
+    gap: 32px;
+    padding: 32px 24px;
+  }
+
+  .booking-page__img {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .booking-page__info {
+    font-size: 20px;
+  }
+
+  .booking-page__price {
+    font-size: 26px;
+  }
+
+  .booking-page__review-text {
+    font-size: 18px;
+  }
+
+  .booking-page__date-button,
+  .booking-page__participants-button {
+    gap: 16px;
+    padding: 18px 16px;
+    font-size: 24px;
+  }
+
+  .booking-page__btns {
+    gap: 24px;
+    margin-bottom: 16px;
+  }
+
+  .booking-page__submit-btn {
+    font-size: 20px;
+  }
+}
