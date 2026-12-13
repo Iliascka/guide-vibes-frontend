@@ -1,6 +1,9 @@
 import "./GuideBookingPage.css";
 import guidePhoto from "../../assets/guide-photo.png";
 import chevronIcon from "../../assets/booking-icons/chevron-icon.svg";
+import dateIcon from "../../assets/booking-icons/date-icon.svg";
+import participantsIcon from "../../assets/booking-icons/participants-icon.svg";
+import { RatingStars } from "../RatingStars/RatingStars";
 
 export function GuideBookingPage(){
     return(
@@ -19,16 +22,17 @@ export function GuideBookingPage(){
                     </div>
                     <div className="booking-page__review">
                         <p className="booking-page__review-text">(4) 24 Reviews</p>
+                        <RatingStars rating={4} size={30}/>
                     </div>
                 </div>
                 <div className="booking-page__btns">
                 <button className="booking-page__date-button">
-                    <img src="" alt="" className="booking-page__date-icon" />
+                    <img src={dateIcon} alt="" className="booking-page__date-icon" />
                     <span className="booking-page__date-text"></span>
                     <img src={chevronIcon} alt="" className="booking-page__chevron-icon" />
                 </button>
                 <button className="booking-page__participants-button">
-                    <img src="" alt="" className="booking-page__participants-icon" />
+                    <img src={participantsIcon} alt="" className="booking-page__participants-icon" />
                     <span className="booking-page__participants-text"></span>
                     <img src={chevronIcon} alt="" className="booking-page__chevron-icon" />
                 </button>

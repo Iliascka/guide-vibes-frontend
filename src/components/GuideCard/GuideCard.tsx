@@ -2,7 +2,7 @@ import "./GuideCard.css";
 import locationIcon from "../../assets/location-icon.svg";
 import globeIcon from "../../assets/globe-icon.svg";
 import { RatingStars } from "../RatingStars/RatingStars";
-
+import { NavLink } from "react-router-dom";
 
 export interface Guide{
   name:string;
@@ -85,12 +85,15 @@ export function GuideCard({guide,variant="default",}:GuideCardProps) {
               €{guide.hourlyRate.toFixed(2)}/hour
             </p>
 
+
+<NavLink to="guide-booking">
             <button
               type="button"
               className={`guide-card__booking-btn guide-card__booking-btn--${variant}`}
             >
               Book Now
             </button>
+            </NavLink>
           </footer>
         </div>
      

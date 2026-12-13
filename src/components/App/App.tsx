@@ -1,12 +1,12 @@
 import "./App.css"
 import {Routes,Route} from "react-router-dom";
 import {Header} from "../Header/Header"
-
 import { Home } from "../Home/Home";
 import { Footer } from "../Footer/Footer";
 import { GuideProfilePage } from "../GuideProfilePage/GuideProfilePage";
+import { GuideBookingPage } from "../GuideBookingPage/GuideBookingPage";
 
-
+  <GuideBookingPage/>
 
 export function App(){
   return(<div className="page">
@@ -17,6 +17,7 @@ export function App(){
     <Routes>
       <Route path="/" element={<Home/>}/>
       <Route path="/guide-profile" element={<GuideProfilePage/>}/>
+      <Route path="/guide-booking" element={ <GuideBookingPage/>}/>
     </Routes>
         <Footer/>
   </div>)

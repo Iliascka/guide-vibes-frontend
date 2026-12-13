@@ -12,7 +12,6 @@ import tanslationIcon from "../../assets/activity-icons/tanslation-icon.svg";
 import theatreIcon from "../../assets/activity-icons/theatre'-icon.svg";
 import { TourGallery } from "./TourGallery/TourGallery";
 import { ReviewCardList } from "./ReviewCardsList/ReviewCardList";
-import { GuideBookingPage } from "../GuideBookingPage/GuideBookingPage";
 
 const guideProfile = {name:"Nancy",
     id:1,location:"Athens",
@@ -71,10 +70,8 @@ export function GuideProfilePage(){
         </div>
       </div>
       </section>
-      
       <TourGallery/>
       <ReviewCardList/>
-      <GuideBookingPage/>
       </main>
     );
 }
