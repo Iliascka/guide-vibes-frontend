@@ -23,8 +23,8 @@ interface GuideCardProps{
 export function GuideCard({guide,variant="default",}:GuideCardProps) {
   return (
 <li className={`guide-card guide-card--${variant}`}>
-
-        <img
+<NavLink to={`/guide-profile/${guide.id}`}>
+       <img
           src={guide.cover}
           alt="cover-image"
           className={`guide-card__cover guide-card__cover--${variant} `}
@@ -39,7 +39,7 @@ export function GuideCard({guide,variant="default",}:GuideCardProps) {
 
           <h3 className={`guide-card__name guide-card__name--${variant}`}>{guide.name}</h3>
         </header>
-
+       
         <div className={`guide-card__container guide-card__container--${variant}`}>
           <div className={`guide-card__info guide-card__info--${variant}`}>
             <div className={`guide-card__location guide-card__location--${variant}`}>
@@ -78,15 +78,17 @@ export function GuideCard({guide,variant="default",}:GuideCardProps) {
           <p className={`guide-card__description guide-card__description--${variant}`}>
            {guide.description}
           </p>
-
-          <footer className="guide-card__footer">
+          
+        </div>
+        </NavLink>
+              <footer className="guide-card__footer">
             <p className={`guide-card__footer-text guide-card__footer-text--${variant}`}>
               From <br />
               €{guide.hourlyRate.toFixed(2)}/hour
             </p>
 
 
-<NavLink to="guide-booking">
+<NavLink to="/guide-booking">
             <button
               type="button"
               className={`guide-card__booking-btn guide-card__booking-btn--${variant}`}
@@ -95,7 +97,6 @@ export function GuideCard({guide,variant="default",}:GuideCardProps) {
             </button>
             </NavLink>
           </footer>
-        </div>
      
     </li>
 

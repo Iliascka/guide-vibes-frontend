@@ -46,6 +46,9 @@ id:2,
 ]
 
     export function GuideCardList(){
+
+
+
     return (
         <section className="guide-card-list">
             <h2 className="guide-card-list__title">Guides</h2>

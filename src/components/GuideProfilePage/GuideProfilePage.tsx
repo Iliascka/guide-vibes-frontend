@@ -1,4 +1,5 @@
 import { GuideCard } from "../GuideCard/GuideCard";
+import {useParams} from "react-router-dom"
 import "./GuideProfilePage.css"
 import artIcon from "../../assets/activity-icons/art-icon.svg";
 import cultureIcon from "../../assets/activity-icons/culture-icon.svg";
@@ -41,9 +42,12 @@ const profileContent = [
 
 
 export function GuideProfilePage(){
+  const {id} = useParams();
+
     return(
     <main className="guide-profile">
         <section className="guide-profile__overview">
+          <p>{id}</p>
       <GuideCard guide={guideProfile} variant="profile"/>
       <div className="guide-profile__content">
        <div className="guide-profile__content-top"><h2 className="guide-profile__title">{guideProfile.profileTitle}</h2>
@@ -70,6 +74,7 @@ export function GuideProfilePage(){
         </div>
       </div>
       </section>
+
       <TourGallery/>
       <ReviewCardList/>
       </main>

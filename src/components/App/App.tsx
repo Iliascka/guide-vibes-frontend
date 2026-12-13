@@ -13,10 +13,9 @@ export function App(){
      <Header/>
      {/* <Hero/> */}
      {/* <Home/> */}
- 
-    <Routes>
+     <Routes>
       <Route path="/" element={<Home/>}/>
-      <Route path="/guide-profile" element={<GuideProfilePage/>}/>
+      <Route path="/guide-profile/:id" element={<GuideProfilePage/>}/>
       <Route path="/guide-booking" element={ <GuideBookingPage/>}/>
     </Routes>
         <Footer/>
