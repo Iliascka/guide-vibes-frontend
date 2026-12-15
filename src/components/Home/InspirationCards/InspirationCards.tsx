@@ -1,5 +1,5 @@
 import activityImage from "../../../assets/activity-image.png"
-import localFood from "../../../assets/local-food.png"
+import localFood from "../../../assets//local-food.png"
 import "./InspirationCards.css"
 const inspirationCards = [
         {image:activityImage,
