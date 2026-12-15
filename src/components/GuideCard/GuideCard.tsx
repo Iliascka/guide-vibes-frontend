@@ -13,14 +13,17 @@ export interface Guide{
   hourlyRate:number;
   cover:string;
   profilePhoto:string
+  profileDescriptionA:string,
+  profileDescriptionB:string,
+  profileDescriptionC:string,
 }
 
 interface GuideCardProps{
   guide:Guide;
-  variant?: "default" | "profile";
+  variant?: "profile";
 }
 
-export function GuideCard({guide,variant="default",}:GuideCardProps) {
+export function GuideCard({guide,variant,}:GuideCardProps) {
   return (
 <li className={`guide-card guide-card--${variant}`}>
 <NavLink to={`/guide-profile/${guide.id}`}>

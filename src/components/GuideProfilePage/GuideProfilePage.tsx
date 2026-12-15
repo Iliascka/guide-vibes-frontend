@@ -15,18 +15,7 @@ import { TourGallery } from "./TourGallery/TourGallery";
 import { ReviewCardList } from "./ReviewCardsList/ReviewCardList";
 import {guides} from "../GuideCardList/GuideCardList"
 
-const guideProfile = {name:"Nancy",
-    id:1,location:"Athens",
-  description:"I keep things simple: good company,  cool places,  and some fun along the way.",
-  hourlyRate:40,
-  languages:["English","Spanish"],
-  cover:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGZNqMB2cz3EPbvGGQRVQ9ihHBHvU7MzukKW4BbnLxrvt160SJ3LgtrfyX&s=10",
-  profilePhoto:"https://images.unsplash.com/photo-1739133783169-364d7fc3d77a?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-  profileDescriptionA:"Nancy loves sharing the best of Athens, from its iconic landmarks to the little places that make the city special.",
-  profileDescriptionB:"Whether exploring the Acropolis, discovering local spots or enjoying the atmosphere of the city, she wants every experience to feel enjoyable and authentic. ",
-  profileDescriptionC:"Fluent in English and Spanish, Nancy keeps things simple: good company, cool places, and some fun along the way.",
-  profileTitle:"Meet Nancy, your Private Guide in Athens"
-};
+
 
 const profileContent = [
   { text: "Translation & Interpretation", icon: tanslationIcon },
@@ -52,10 +41,10 @@ export function GuideProfilePage(){
         <section className="guide-profile__overview">
       <GuideCard guide={guide} variant="profile"/>
       <div className="guide-profile__content">
-       <div className="guide-profile__content-top"><h2 className="guide-profile__title">{guideProfile.profileTitle}</h2>
-        <p className="guide-profile__description">{guideProfile.profileDescriptionA}</p>
-        <p className="guide-profile__description">{guideProfile.profileDescriptionB}</p>
-        <p className="guide-profile__description">{guideProfile.profileDescriptionC}</p></div> 
+       <div className="guide-profile__content-top"><h2 className="guide-profile__title">{`Meet ${guide.name}, your Private Guide in ${guide.location}`}</h2>
+        <p className="guide-profile__description">{guide.profileDescriptionA}</p>
+        <p className="guide-profile__description">{guide.profileDescriptionB}</p>
+        <p className="guide-profile__description">{guide.profileDescriptionC}</p></div> 
          <h3 className="guide-profile__activities-title">Activities</h3>
         <div className="guide-profile__activities">
          
