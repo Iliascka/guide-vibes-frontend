@@ -19,6 +19,15 @@
   box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.247);
 }
 
+.inspiration-list__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 592px;
+  background-color: rgba(0, 0, 0, 0.055);
+  pointer-events: none;
+}
+
 .inspiration-list__img {
   width: 100%;
   height: 100%;
@@ -34,6 +43,8 @@
 }
 
 .inspiration-list__btn {
+  position: relative;
+  z-index: 1;
   color: #000000;
   font-family: "Roboto", sans-serif;
   font-weight: 400;
