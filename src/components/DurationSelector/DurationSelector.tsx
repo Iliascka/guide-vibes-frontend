@@ -7,8 +7,8 @@ export function DurationSelector () {
         <section className="duration">
         <ul className="duration__items">
             {durationList.map((item)=><li key={item} className="duration__item">
-                <span className="duration-item__number">{item}</span>
-                <span className="duration-item__text">hours</span>
+                <span className="duration__item-number">{item}</span>
+                <span className="duration__item-text">hours</span>
             </li>)}
         </ul>
         </section>
