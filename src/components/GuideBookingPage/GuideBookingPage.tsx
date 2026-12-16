@@ -4,10 +4,13 @@ import chevronIcon from "../../assets/booking-icons/chevron-icon.svg";
 import dateIcon from "../../assets/booking-icons/date-icon.svg";
 import participantsIcon from "../../assets/booking-icons/participants-icon.svg";
 import { RatingStars } from "../RatingStars/RatingStars";
+import { DatePicker } from "../DatePicker/DatePicker";
 
 export function GuideBookingPage(){
     return(
+
         <section className="booking-page">
+            <DatePicker/>
             <div className="booking-page__container">
                 <div className="booking-page__header">'
                 <img src={guidePhoto} alt="Nancy" className="booking-page__img
@@ -28,13 +31,13 @@ export function GuideBookingPage(){
                 <div className="booking-page__btns">
                 <button className="booking-page__date-button">
                     <img src={dateIcon} alt="" className="booking-page__date-icon" />
-                    <span className="booking-page__date-text"></span>
+                    <span className="booking-page__date-text">Date & Duration</span>
                     <img src={chevronIcon} alt="" className="booking-page__chevron-icon" />
                 </button>
                 <button className="booking-page__participants-button">
                     <img src={participantsIcon} alt="" className="booking-page__participants-icon" />
-                    <span className="booking-page__participants-text"></span>
-                    <img src={chevronIcon} alt="" className="booking-page__chevron-icon" />
+                    <span className="booking-page__participants-text">Participants</span>
+                    <img src={chevronIcon} alt="chevron-icon" className="booking-page__chevron-icon" />
                 </button>
                 </div>
                 <button className="booking-page__submit-btn">Proceed to Payment</button>

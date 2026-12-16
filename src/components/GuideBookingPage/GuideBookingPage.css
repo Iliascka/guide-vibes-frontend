@@ -123,14 +123,6 @@
   object-fit: contain;
 }
 
-.booking-page__date-text::before {
-  content: "Date";
-}
-
-.booking-page__participants-text::before {
-  content: "Participants";
-}
-
 .booking-page__submit-btn {
   align-self: center;
   width: 100%;
