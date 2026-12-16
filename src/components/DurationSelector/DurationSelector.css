@@ -1,0 +1,12 @@
+.duration__items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.duration__item {
+  display: flex;
+  flex-direction: column;
+  background-color: wheat;
+  padding: 10px 60px;
+  border-radius: 8px;
+}

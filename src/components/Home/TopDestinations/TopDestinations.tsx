@@ -15,7 +15,7 @@ export function TopDestinations() {
       <h2 className="top-destinations__title">Top Destinations</h2>
       <ul className="top-destinations-list__items">
         {destinations.map((destination) => (
-          <li className="top-destinations__item" key={destination}>
+          <li className="top-destinations__item" key={destination.location}>
             <img
               className="top-destinations__image"
               src={destination.image}

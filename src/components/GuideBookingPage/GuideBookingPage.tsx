@@ -5,11 +5,13 @@ import dateIcon from "../../assets/booking-icons/date-icon.svg";
 import participantsIcon from "../../assets/booking-icons/participants-icon.svg";
 import { RatingStars } from "../RatingStars/RatingStars";
 import { DatePicker } from "../DatePicker/DatePicker";
+import { DurationSelector } from "../DurationSelector/DurationSelector";
 
 export function GuideBookingPage(){
     return(
 
         <section className="booking-page">
+            <DurationSelector/>
             <DatePicker/>
             <div className="booking-page__container">
                 <div className="booking-page__header">'
