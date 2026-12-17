@@ -6,7 +6,7 @@ const durationList = [1,2,3,4,5,6,7,8,9];
 
 export function DurationSelector () {
     const [selectedDuration,setSelectedDuration] = useState(0);
-    const handleDuration = (item) => {
+    const handleDuration = (item:number) => {
         setSelectedDuration(item)
     };
     return(
