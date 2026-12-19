@@ -4,12 +4,14 @@ import chevronIcon from "../../assets/booking-icons/chevron-icon.svg";
 import dateIcon from "../../assets/booking-icons/date-icon.svg";
 import participantsIcon from "../../assets/booking-icons/participants-icon.svg";
 import { RatingStars } from "../RatingStars/RatingStars";
+import { DateDurationSelector } from "../DateDurationSelector/DateDurationSelector";
 
 
 export function GuideBookingPage(){
     return(
 
         <section className="booking-page">
+          
             {/* <DurationSelector/> */}
             {/* <DatePicker/> */}
             <div className="booking-page__container">
@@ -43,6 +45,7 @@ export function GuideBookingPage(){
                 </div>
                 <button className="booking-page__submit-btn">Proceed to Payment</button>
             </div>
+              <DateDurationSelector/>
         </section>
     ) 
 }
