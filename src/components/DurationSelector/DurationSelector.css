@@ -2,6 +2,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
+  margin: 0 0 24px;
 }
 
 .duration__item {
@@ -19,9 +20,9 @@
 }
 
 .duration__item--selected {
-  border: 2px solid #2563eb;
+  border: 2px solid rgb(47, 165, 255);
   background-color: #eff6ff;
-  color: #2563eb;
+  color: rgb(47, 165, 255);
 }
 
 .duration__item-number,

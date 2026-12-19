@@ -1,10 +1,14 @@
 import { useState } from "react";
-import { DayPicker } from "@daypicker/react";
+import { DayPicker,UI } from "@daypicker/react";
 import "@daypicker/react/style.css";
+import "./DatePicker.css"
 
 type DatePickerProps = {
   navLayout:"around"
 }
+
+
+
 
 export function DatePicker({navLayout}:DatePickerProps) {
   const [selected, setSelected] = useState<Date>();
@@ -14,6 +18,7 @@ maxDate.setMonth(maxDate.getMonth() + 2) ;
   return (
 
     <DayPicker
+    classNames = {{[UI.Footer]:"date-picker__footer",}}
       mode="single"
       endMonth = {maxDate}
       selected={selected}

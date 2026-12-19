@@ -17,4 +17,34 @@
 .date-selector__title-duration {
   margin: 0 0 16px 0;
   font-size: 24px;
+  font-family: "Roboto", sans-serif;
+  color: #222222;
+  font-weight: 600;
+}
+
+.date-selector__form {
+  width: 100%;
+  position: relative;
+}
+
+.date-selector__close-btn {
+  position: absolute;
+  top: -20px;
+  right: -65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: none;
+  opacity: 0.8;
+}
+
+.date-selector__submit-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 4px;
+  border: none;
+  color: #fcfcfc;
+  background-color: rgb(30, 137, 221, 0.5);
+  /* background-color: rgb(30, 137, 221); MainColor active */
 }
