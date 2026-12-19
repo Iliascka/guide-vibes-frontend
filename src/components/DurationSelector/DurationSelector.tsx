@@ -13,8 +13,8 @@ export function DurationSelector () {
         <section className="duration">
         <ul className="duration__items">
             {durationList.map((item)=><li onClick={() => handleDuration(item)} key={item} className={`duration__item ${item === selectedDuration ? "duration__item--selected" : ""}`}>
-                <span className="duration__item-number">{item}</span>
-                <span className="duration__item-text">hours</span>
+                <span className="duration__item-number">{item}h</span>
+                {/* <span className="duration__item-text">h</span> */}
             </li>)}
         </ul>
         </section>

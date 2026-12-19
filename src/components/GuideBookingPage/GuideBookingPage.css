@@ -18,6 +18,7 @@
   padding: 24px 32px;
   border-radius: 8px;
   background-color: #ffffff;
+  position: relative;
 }
 
 .booking-page__header {

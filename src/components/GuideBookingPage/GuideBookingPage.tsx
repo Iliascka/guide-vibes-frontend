@@ -44,8 +44,9 @@ export function GuideBookingPage(){
                 </button>
                 </div>
                 <button className="booking-page__submit-btn">Proceed to Payment</button>
+                  <DateDurationSelector/>
             </div>
-              <DateDurationSelector/>
+            
         </section>
     ) 
 }

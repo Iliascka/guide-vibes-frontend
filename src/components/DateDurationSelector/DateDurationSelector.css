@@ -1,8 +1,12 @@
 .date-selector {
   background-color: #ffffff;
-  padding: 24px;
+  padding: 16px;
   border-radius: 8px;
   box-shadow: 0 8px 24px 4px rgba(0, 0, 0, 0.08);
+  position: absolute;
+  top: 0px;
+  max-width: 530px;
+  width: 100%;
 }
 
 .date-selector__divider {
@@ -10,27 +14,36 @@
   height: 1px;
   background-color: rgb(216, 216, 216);
   display: block;
-  margin: 16px 0;
+  margin: 8px 0;
 }
 
 .date-selector__title-date,
 .date-selector__title-duration {
-  margin: 0 0 16px 0;
-  font-size: 24px;
+  font-size: 20px;
   font-family: "Roboto", sans-serif;
   color: #222222;
   font-weight: 600;
+  align-self: flex-start;
+}
+
+.date-selector__title-duration {
+  margin: 0 0 8px 0;
 }
 
 .date-selector__form {
   width: 100%;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .date-selector__close-btn {
   position: absolute;
-  top: -20px;
-  right: -65px;
+  top: -10px;
+  right: -10px;
   display: flex;
   align-items: center;
   justify-content: center;

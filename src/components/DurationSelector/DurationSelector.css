@@ -1,8 +1,13 @@
+.rdp-root {
+  --rdp-day-height: 34px;
+  --rdp-day_button-height: 34px;
+}
+
 .duration__items {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin: 0 0 24px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 0 0 8px;
 }
 
 .duration__item {
@@ -10,8 +15,7 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 44px;
-  padding: 8px 24px;
+  padding: 8px 32px;
   border: 1px solid #d1d5db;
   border-radius: 8px;
   background-color: #fff;
@@ -19,14 +23,18 @@
   gap: 4px;
 }
 
-.duration__item--selected {
-  border: 2px solid rgb(47, 165, 255);
-  background-color: #eff6ff;
-  color: rgb(47, 165, 255);
+.duration__item {
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  color: #1b1b1b;
+  font-size: 17px;
+  border: 2px solid rgba(47, 165, 255, 0);
+  /* font-weight: bold; */
 }
 
-.duration__item-number,
-.duration__item-text {
+.duration__item--selected {
+  border: 2px solid rgb(30, 137, 221);
+  background-color: #eff6ff;
   color: #1b1b1b;
-  font-size: 18px;
+  font-weight: 600;
 }
