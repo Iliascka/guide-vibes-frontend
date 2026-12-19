@@ -5,6 +5,24 @@
   font-weight: 400;
 }
 
+.date-picker__text {
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background-color: transparent;
+  font-size: 18px;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  color: #1b1b1b;
+  cursor: pointer;
+  padding: 4px 10px;
+}
+
+.date-picker__selected .date-picker__text {
+  border-color: rgb(91, 184, 255);
+  background-color: #eff6ff;
+  font-weight: 600;
+}
+
 .rdp-root {
   --rdp-accent-color: rgb(91, 184, 255);
   --rdp-today-color: rgb(30, 137, 221);

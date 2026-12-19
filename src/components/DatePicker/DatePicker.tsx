@@ -18,7 +18,10 @@ maxDate.setMonth(maxDate.getMonth() + 2) ;
   return (
 
     <DayPicker
-    classNames = {{[UI.Footer]:"date-picker__footer",}}
+    classNames = {{[UI.Footer]:"date-picker__footer",
+      [UI.DayButton]:"date-picker__text",
+      selected: "date-picker__selected"
+    }}
       mode="single"
       startMonth={new Date()}
       endMonth = {maxDate}
