@@ -26,5 +26,5 @@
 .rdp-root {
   --rdp-accent-color: rgb(91, 184, 255);
   --rdp-today-color: rgb(30, 137, 221);
-  --rdp-day-height: 1px;
+  --rdp-day-height: 28px;
 }

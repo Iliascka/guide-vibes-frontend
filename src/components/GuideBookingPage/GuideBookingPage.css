@@ -2,32 +2,51 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-
   width: 100%;
   max-width: 850px;
   margin: 0 auto;
   font-family: "Roboto", sans-serif;
-  padding: 24px 0 40px;
+  padding: 24px 0 208px;
 }
 
 .booking-page__date-modal {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 8px;
+  padding: 12px 16px;
   background-color: #ffffff;
   position: absolute;
-  top: 220px;
+  top: 205px;
   left: 0;
   right: 0;
   width: 100%;
+  max-width: 440px;
+  border-radius: 8px;
+  margin: 0 auto;
+  box-shadow: 0 8px 24px 8px rgba(0, 0, 0, 0.2);
+}
+.booking-page__duration-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  background-color: #ffffff;
+  position: absolute;
+  top: 205px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 440px;
   border-radius: 8px;
   margin: 0 auto;
   gap: 8px;
-  box-shadow: 0 8px 24px 8px rgba(0, 0, 0, 0.4);
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 8px 24px 8px rgba(0, 0, 0, 0.2);
 }
 
-.booking-page__duration-modal {
+.booking-page__participant-modal {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -37,34 +56,43 @@
   top: 230px;
   left: 0;
   right: 0;
-  width: 100%;
   border-radius: 8px;
   margin: 0 auto;
   gap: 8px;
   box-shadow: 0 8px 24px 8px rgba(0, 0, 0, 0.2);
+  width: 200px;
 }
 
-.date-modal__close-btn {
-  position: absolute;
-  top: 16px;
-  right: 16px;
+.booking-page__modal-footer {
   display: flex;
+  justify-content: flex-end;
   align-items: center;
-  justify-content: center;
-  background-color: transparent;
-  border: none;
-  opacity: 0.8;
+  gap: 20px;
+  width: 100%;
+  border-top: 1px solid #e5e5e5;
+  padding-top: 12px;
+  /* margin-top: 8px; */
 }
 
-.date-modal__title-date,
-.date-modal__title-duration {
-  font-size: 20px;
+.booking-page__cancel-btn,
+.booking-page__done-btn {
+  padding: 10px 20px;
+  border-radius: 8px;
   font-family: "Roboto", sans-serif;
-  color: #222222;
-  font-weight: 600;
-  position: absolute;
-  left: 16px;
-  top: 16px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.booking-page__cancel-btn {
+  border: none;
+  background: transparent;
+  color: rgb(85, 85, 85);
+}
+
+.booking-page__done-btn {
+  border: none;
+  background-color: rgb(255, 146, 46);
+  color: white;
 }
 
 .booking-page__container {
@@ -109,7 +137,6 @@
 
 .booking-page__rate {
   display: flex;
-  flex-direction: column;
 }
 
 .booking-page__img {
@@ -146,9 +173,10 @@
 .booking-page__price-unit {
   color: rgba(66, 66, 66, 0.7);
   font-size: 24px;
-  font-weight: 400;
   line-height: 1.2;
-  margin: 0 0 0 4px;
+  margin: 0 0 0 2px;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
 }
 
 .booking-page__review-text {
@@ -162,12 +190,14 @@
 .booking-page__btns {
   display: flex;
   /* flex-direction: column; */
+  align-items: center;
   gap: 16px;
   width: 100%;
   margin: 0 0 40px 0;
 }
 
 .booking-page__date-button,
+.booking-page__duration-button,
 .booking-page__participants-button {
   display: flex;
   align-items: center;
@@ -187,6 +217,10 @@
   text-align: left;
   cursor: pointer;
 }
+/* .booking-page__duration-button-active {
+  border: 2px solid orange;
+  box-shadow: 0 8px 24px 8px rgba(0, 0, 0, 0.2);
+} */
 
 .booking-page__chevron-icon {
   flex: 0 0 auto;
@@ -219,13 +253,6 @@
   line-height: 28px;
   text-align: center;
   cursor: pointer;
-}
-
-.booking-page__date-button:focus-visible,
-.booking-page__participants-button:focus-visible,
-.booking-page__submit-btn:focus-visible {
-  outline: 2px solid #212121;
-  outline-offset: 3px;
 }
 
 @media screen and (max-width: 600px) {

@@ -7,6 +7,7 @@ import durationIcon from "../../assets/booking-icons/duration-icon.svg";
 import { RatingStars } from "../RatingStars/RatingStars";
 import { DurationSelector } from "../DurationSelector/DurationSelector";
 import {DateSelector} from "../DateSelector/DateSelector";
+import { ParticipantSelector } from "../ParticipantSelector/ParticipantSelector";
 import modalClose from "../../assets/closeBtnDark.png"
 
 
@@ -16,19 +17,34 @@ export function GuideBookingPage(){
         <section className="booking-page">
            
             <div className="booking-page__container">
+  
                      {/* <div className="booking-page__date-modal">
-                           <h3 className="date-modal__title-date">Select date</h3>
-                         <button className="date-modal__close-btn">
-                             <img src={modalClose} alt="close-icon-btn" />
-                         </button>
+      
                       <DateSelector navLayout="around"/>
+                                           <div className="booking-page__modal-footer">
+    <button className="booking-page__cancel-btn">Cancel</button>
+    <button className="booking-page__done-btn">Done</button>
+  </div>
                   </div> */}
             {/* <div className="booking-page__duration-modal">
-                  <h3 className="date-modal__title-date">Select duration</h3>
-                         <button className="date-modal__close-btn">
+  
+                <DurationSelector/>
+                <div className="booking-page__modal-footer">
+    <button className="booking-page__cancel-btn">Cancel</button>
+    <button className="booking-page__done-btn">Done</button>
+  </div>
+                </div> */}
+
+
+
+
+                
+            {/* <div className="booking-page__participant-modal">
+                  <h3 className="booking-page__title-participants">Select duration</h3>
+                         <button className="booking-page__close-btn">
                              <img src={modalClose} alt="close-icon-btn" />
                          </button>
-                <DurationSelector/>
+               
                 </div> */}
                 <div className="booking-page__header">
                 <div className="booking-page__guide-info">
@@ -54,11 +70,12 @@ export function GuideBookingPage(){
                     <span className="booking-page__date-text">Date </span>
                     <img src={chevronIcon} alt="" className="booking-page__chevron-icon" />
                 </button>
-                <button className="booking-page__date-button">
+                <button className="booking-page__duration-button">
                     <img src={durationIcon} alt="" className="booking-page__duration-icon" />
                     <span className="booking-page__date-text">Duration</span>
                     <img src={chevronIcon} alt="" className="booking-page__chevron-icon" />
                 </button>
+                
                 <button className="booking-page__participants-button">
                     <img src={participantsIcon} alt="" className="booking-page__participants-icon" />
                     <span className="booking-page__participants-text">Participants</span>
