@@ -1,5 +1,5 @@
 // import "./DateDurationModal.css"
-// import { DatePicker } from "../DatePicker/DatePicker";
+// import { DateSelector } from "../DateSelector/DateSelector";
 // import { DurationSelector } from "../DurationSelector/DurationSelector";
 // import modalClose from "../../assets/closeBtnDark.png"
 
@@ -14,7 +14,7 @@
 //                             <img src={modalClose} alt="close-icon-btn" />
 //                         </button>
                                   
-//         <DatePicker navLayout="around"/>
+//         <DateSelector navLayout="around"/>
 //         <span className="date-modal__divider"></span>
 //           <h3 className="date-modal__title-duration">Select duration</h3>
 //         <DurationSelector/>

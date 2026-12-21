@@ -11,10 +11,17 @@
   },
   "dependencies": {
     "@daypicker/react": "^10.0.3",
+    "@kinetixui/tokens": "^0.28.0",
+    "@kinetixui/ui": "^0.28.0",
+    "@radix-ui/react-direction": "^1.2.2",
+    "@radix-ui/react-popover": "^1.4.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.94.0",
     "react": "^19.3.1",
     "react-awesome-stars-rating": "^1.4.3",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7"
+    "react-router-dom": "^7.18.7",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -6,7 +6,7 @@ import participantsIcon from "../../assets/booking-icons/participants-icon.svg";
 import durationIcon from "../../assets/booking-icons/duration-icon.svg";
 import { RatingStars } from "../RatingStars/RatingStars";
 import { DurationSelector } from "../DurationSelector/DurationSelector";
-import {DatePicker} from "../DatePicker/DatePicker";
+import {DateSelector} from "../DateSelector/DateSelector";
 import modalClose from "../../assets/closeBtnDark.png"
 
 
@@ -21,7 +21,7 @@ export function GuideBookingPage(){
                          <button className="date-modal__close-btn">
                              <img src={modalClose} alt="close-icon-btn" />
                          </button>
-                      <DatePicker navLayout="around"/>
+                      <DateSelector navLayout="around"/>
                   </div> */}
             {/* <div className="booking-page__duration-modal">
                   <h3 className="date-modal__title-date">Select duration</h3>
@@ -46,20 +46,8 @@ export function GuideBookingPage(){
     <div className="booking-page__rate">
                             <p className="booking-page__price">$40</p>
                             <p className="booking-page__price-unit">perhour</p>
-                        </div>
-                   
-                  
+                        </div>              
 </div>
-                {/* <div className="booking-page__price-review-box">
-                    <div className="booking-page__rate">
-                        <p className="booking-page__price">$40</p>
-                        <p className="booking-page__price-unit">perhour</p>
-                    </div>
-                    <div className="booking-page__review">
-                        <p className="booking-page__review-text">(4) 24 Reviews</p>
-                        <RatingStars rating={4} size={26}/>
-                    </div>
-                </div> */}
                 <div className="booking-page__btns">
                 <button className="booking-page__date-button">
                     <img src={dateIcon} alt="" className="booking-page__date-icon" />
