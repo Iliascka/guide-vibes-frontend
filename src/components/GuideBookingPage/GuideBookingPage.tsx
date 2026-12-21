@@ -15,17 +15,16 @@ export function GuideBookingPage(){
     return(
   
         <section className="booking-page">
-           
             <div className="booking-page__container">
   
-                     {/* <div className="booking-page__date-modal">
+                     <div className="booking-page__date-modal">
       
                       <DateSelector navLayout="around"/>
                                            <div className="booking-page__modal-footer">
     <button className="booking-page__cancel-btn">Cancel</button>
     <button className="booking-page__done-btn">Done</button>
   </div>
-                  </div> */}
+                  </div>
             {/* <div className="booking-page__duration-modal">
   
                 <DurationSelector/>
@@ -34,35 +33,38 @@ export function GuideBookingPage(){
     <button className="booking-page__done-btn">Done</button>
   </div>
                 </div> */}
+                {/* <div className="booking-page__participant-modal">
+               <ParticipantSelector/>
+                </div> */}
 
 
 
 
                 
-            {/* <div className="booking-page__participant-modal">
-                  <h3 className="booking-page__title-participants">Select duration</h3>
-                         <button className="booking-page__close-btn">
-                             <img src={modalClose} alt="close-icon-btn" />
-                         </button>
-               
-                </div> */}
+            
                 <div className="booking-page__header">
                 <div className="booking-page__guide-info">
                     <div className="booking-page__guide-profile">
-                        <img src={guidePhoto} alt="Nancy" className="booking-page__img
+                        <div className="booking-page__guide-profile-top">
+                              <img src={guidePhoto} alt="Nancy" className="booking-page__img
                         " />
                         <p className="booking-page__info">Tour Provided by Nancy
-                        </p>
+                        </p></div>
+                      
+                          <div className="booking-page__rate"> 
+                            <p className="booking-page__price">$40</p>
+                            <p className="booking-page__price-unit">perhour</p>
+                            </div>
                     </div>  <div className="booking-page__review">
                                 <p className="booking-page__review-text">(4) 24 Reviews</p>
                                 <RatingStars rating={4} size={26}/>
                             </div>
                 </div>
                         
-    <div className="booking-page__rate">
+    {/* <div className="booking-page__rate">
                             <p className="booking-page__price">$40</p>
                             <p className="booking-page__price-unit">perhour</p>
-                        </div>              
+                        </div>               */}
 </div>
                 <div className="booking-page__btns">
                 <button className="booking-page__date-button">

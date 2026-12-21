@@ -1,0 +1,109 @@
+.participant-selector {
+  width: 100%;
+  font-family: "Roboto", sans-serif;
+  color: #212121;
+}
+
+.participant-selector__title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 20px;
+}
+
+.participant-selector__total {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(255, 131, 16);
+  background-color: #fff3e5;
+  border-radius: 6px;
+  padding: 5px 8px;
+  width: fit-content;
+  margin: 0 0 16px 0;
+}
+
+.participant-selector__options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.participant-selector__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.participant-selector__info-elements {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.participant-selector__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background-color: #fff3e5;
+}
+
+.participant-selector__info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.participant-selector__name {
+  font-family: "Roboto", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.participant-selector__description {
+  font-family: "Roboto", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #777777;
+}
+
+.participant-selector__counter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.participant-selector__counter-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #e5e5e5;
+  border-radius: 50%;
+  background-color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+.participant-selector__counter-btn-pl {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 147, 46, 0.815);
+  border-radius: 50%;
+  background-color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  color: rgb(255, 131, 16);
+}
+
+.participant-selector__counter span {
+  font-size: 15px;
+  font-weight: 600;
+  min-width: 12px;
+  text-align: center;
+}
+
+.participant-selector__hint {
+  margin: 20px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid #e5e5e5;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  color: #777777;
+  font-size: 14px;
+  color: #777777;
+}
