@@ -6,26 +6,111 @@
   max-width: 850px;
   margin: 0 auto;
   font-family: "Roboto", sans-serif;
-  padding: 16px 0 80px 0;
+  padding: 24px 0 50px;
+}
+
+.booking-page__date-modal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background-color: #ffffff;
+  position: absolute;
+  top: 220px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  border-radius: 8px;
+  margin: 0 auto;
+  gap: 8px;
+  box-shadow: 0 8px 24px 8px rgba(0, 0, 0, 0.4);
+}
+
+.booking-page__duration-modal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background-color: #ffffff;
+  position: absolute;
+  top: 420px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  border-radius: 8px;
+  margin: 0 auto;
+  gap: 8px;
+  box-shadow: 0 8px 24px 8px rgba(0, 0, 0, 0.2);
+}
+
+.date-modal__close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: none;
+  opacity: 0.8;
+}
+
+.date-modal__title-date,
+.date-modal__title-duration {
+  font-size: 20px;
+  font-family: "Roboto", sans-serif;
+  color: #222222;
+  font-weight: 600;
+  position: absolute;
+  left: 16px;
+  top: 16px;
 }
 
 .booking-page__container {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 20px;
   width: 100%;
   max-width: 592px;
-  padding: 24px 32px;
+  padding: 16px 32px 45px;
   border-radius: 8px;
   background-color: #ffffff;
   position: relative;
+  box-shadow: 0 8px 24px 4px rgba(0, 0, 0, 0.08);
 }
 
 .booking-page__header {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
   gap: 16px;
-  font-size: 0;
+}
+
+.booking-page__guide-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* flex-direction: column; */
+}
+
+.booking-page__guide-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.booking-page__review {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  align-self: flex-end;
+}
+
+.booking-page__rate {
+  display: flex;
+  gap: 4px;
+  /* flex-direction: column; */
 }
 
 .booking-page__img {
@@ -46,35 +131,29 @@
 
 .booking-page__price-review-box {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   gap: 16px;
 }
 
-.booking-page__price {
+.booking-page__rate .booking-page__price {
   color: rgb(33, 33, 33, 0.8);
-  font-size: 30px;
+  font-size: 24px;
   font-weight: 400;
   line-height: 1.2;
   white-space: pre-line;
 }
 .booking-page__price-unit {
   color: rgba(66, 66, 66, 0.7);
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 400;
   line-height: 1.2;
 }
 
-.booking-page__review {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-}
-
 .booking-page__review-text {
   color: #777777;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 400;
   line-height: 1.2;
   white-space: nowrap;
@@ -83,26 +162,26 @@
 .booking-page__btns {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 16px;
   width: 100%;
-  margin-bottom: 24px;
+  margin: 0 0 40px 0;
 }
 
 .booking-page__date-button,
 .booking-page__participants-button {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 8px;
   width: 100%;
   max-width: 530px;
-  min-height: 80px;
-  padding: 23px 24px;
+  min-height: 40px;
+  padding: 10px 14px;
   border: 1px solid #e5e5e5;
   border-radius: 8px;
   background-color: #f7f7f7;
   color: #212121;
   font-family: "Roboto", sans-serif;
-  font-size: 30px;
+  font-size: 22px;
   font-weight: 400;
   line-height: 32px;
   text-align: left;
@@ -111,16 +190,17 @@
 
 .booking-page__chevron-icon {
   flex: 0 0 auto;
-  width: 15px;
-  height: 20px;
+  width: 12px;
+  height: 15px;
   margin-left: auto;
 }
 
 .booking-page__date-icon,
-.booking-page__participants-icon {
-  flex: 0 0 32px;
-  width: 32px;
-  height: 32px;
+.booking-page__participants-icon,
+.booking-page__duration-icon {
+  flex: 0 0 20px;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
 }
 
@@ -128,13 +208,13 @@
   align-self: center;
   width: 100%;
   max-width: 360px;
-  padding: 18px 72px;
+  padding: 14px 32px;
   border: 0;
   border-radius: 8px;
   background-color: #ffad33;
   color: #212121;
   font-family: "Roboto", sans-serif;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 400;
   line-height: 28px;
   text-align: center;

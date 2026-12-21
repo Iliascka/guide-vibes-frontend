@@ -16,8 +16,10 @@ export function DatePicker({navLayout}:DatePickerProps) {
 maxDate.setMonth(maxDate.getMonth() + 2) ;
 
   return (
+    
 
     <DayPicker
+    
     classNames = {{[UI.Footer]:"date-picker__footer",
       [UI.DayButton]:"date-picker__text",
       selected: "date-picker__selected"
@@ -25,6 +27,7 @@ maxDate.setMonth(maxDate.getMonth() + 2) ;
       mode="single"
       startMonth={new Date()}
       endMonth = {maxDate}
+      fixedWeeks
       selected={selected}
       onSelect={setSelected}
       navLayout={navLayout}

@@ -14,7 +14,7 @@
   font-weight: 400;
   color: #1b1b1b;
   cursor: pointer;
-  padding: 4px 10px;
+  /* padding: 4px 8px; */
 }
 
 .date-picker__selected .date-picker__text {
@@ -26,4 +26,5 @@
 .rdp-root {
   --rdp-accent-color: rgb(91, 184, 255);
   --rdp-today-color: rgb(30, 137, 221);
+  --rdp-day-height: 1px;
 }
