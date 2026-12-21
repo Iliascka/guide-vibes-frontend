@@ -43,22 +43,21 @@ export function GuideBookingPage(){
                 
             
                 <div className="booking-page__header">
-                <div className="booking-page__guide-info">
                     <div className="booking-page__guide-profile">
-                        <div className="booking-page__guide-profile-top">
-                              <img src={guidePhoto} alt="Nancy" className="booking-page__img
-                        " />
-                        <p className="booking-page__info">Tour Provided by Nancy
-                        </p></div>
-                      
-                          <div className="booking-page__rate"> 
-                            <p className="booking-page__price">$40</p>
-                            <p className="booking-page__price-unit">perhour</p>
+                              <img src={guidePhoto} alt="Nancy" className="booking-page__img" />
+                         <div className="booking-page__rate"> 
+                             <p className="booking-page__info">Tour Provided by Nancy
+                        </p>
+                            <div className="booking-page__price-info">
+                                <p className="booking-page__price">$40</p>
+                                <p className="booking-page__price-unit">perhour</p>
                             </div>
-                    </div>  <div className="booking-page__review">
+                            </div>   
+                    </div> 
+                     <div className="booking-page__review">
                                 <p className="booking-page__review-text">(4) 24 Reviews</p>
                                 <RatingStars rating={4} size={26}/>
-                            </div>
+                          
                 </div>
                         
     {/* <div className="booking-page__rate">

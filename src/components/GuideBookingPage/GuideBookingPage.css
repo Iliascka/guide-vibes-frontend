@@ -18,7 +18,7 @@
   padding: 12px 16px;
   background-color: #ffffff;
   position: absolute;
-  top: 198px;
+  top: 150px;
   left: 0;
   right: 0;
   width: 100%;
@@ -74,28 +74,53 @@
 
 .booking-page__header {
   display: flex;
-  flex-direction: column;
   justify-content: space-between;
   gap: 16px;
-}
-
-.booking-page__guide-info {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
 }
 
 .booking-page__guide-profile {
   display: flex;
   align-items: center;
+  gap: 8px;
+}
+
+.booking-page__rate {
+  display: flex;
   flex-direction: column;
-  /* gap: 8px; */
+
+  gap: 4px;
+}
+
+.booking-page__info {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.booking-page__price-info {
+  display: flex;
+  gap: 1px;
+  align-items: center;
+}
+
+.booking-page__price-unit {
+  color: rgba(66, 66, 66, 0.884);
+  font-size: 23px;
+  line-height: 1.2;
+  margin: 0 0 0 2px;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+}
+.booking-page__price {
+  color: rgba(33, 33, 33, 0.897);
+  font-size: 23px;
+  font-weight: 400;
 }
 
 .booking-page__guide-profile-top {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
 .booking-page__review {
   display: flex;
@@ -105,11 +130,6 @@
   align-self: flex-end;
 }
 
-.booking-page__rate {
-  display: flex;
-  gap: 2px;
-}
-
 .booking-page__img {
   display: block;
   flex: 0 0 64px;
@@ -117,35 +137,6 @@
   height: 64px;
   object-fit: cover;
   border-radius: 50%;
-}
-
-.booking-page__info {
-  color: #424242;
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1.25;
-}
-
-.booking-page__price-review-box {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-}
-
-.booking-page__price-unit {
-  color: rgba(66, 66, 66, 0.7);
-  font-size: 24px;
-  line-height: 1.2;
-  margin: 0 0 0 2px;
-  font-family: "Roboto", sans-serif;
-  font-weight: 400;
-}
-.booking-page__price {
-  color: rgb(33, 33, 33, 0.8);
-  font-size: 24px;
-  font-weight: 400;
 }
 
 .booking-page__review-text {
