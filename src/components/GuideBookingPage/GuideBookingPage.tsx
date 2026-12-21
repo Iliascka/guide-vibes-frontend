@@ -12,8 +12,9 @@ import modalClose from "../../assets/closeBtnDark.png"
 
 export function GuideBookingPage(){
     return(
-
+  
         <section className="booking-page">
+           
             <div className="booking-page__container">
                      {/* <div className="booking-page__date-modal">
                            <h3 className="date-modal__title-date">Select date</h3>
