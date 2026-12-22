@@ -49,14 +49,14 @@ export function GuideBookingPage(){
                              <p className="booking-page__info">Tour Provided by Nancy
                         </p>
                             <div className="booking-page__price-info">
-                                <p className="booking-page__price">$40</p>
-                                <p className="booking-page__price-unit">perhour</p>
+                                <p className="booking-page__price">$40/</p>
+                                <p className="booking-page__price-unit">hour</p>
                             </div>
                             </div>   
                     </div> 
                      <div className="booking-page__review">
                                 <p className="booking-page__review-text">(4) 24 Reviews</p>
-                                <RatingStars rating={4} size={26}/>
+                                <RatingStars rating={4} size={26} className="booking-page__rating-stars"/>
                           
                 </div>
                         
@@ -73,7 +73,7 @@ export function GuideBookingPage(){
                 </button>
                 <button className="booking-page__duration-button">
                     <img src={durationIcon} alt="" className="booking-page__duration-icon" />
-                    <span className="booking-page__date-text">Duration</span>
+                    <span className="booking-page__duration-text">Duration</span>
                     <img src={chevronIcon} alt="" className="booking-page__chevron-icon" />
                 </button>
                 
