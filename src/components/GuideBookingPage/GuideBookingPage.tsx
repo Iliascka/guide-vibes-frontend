@@ -17,25 +17,26 @@ export function GuideBookingPage(){
         <section className="booking-page">
             <div className="booking-page__container">
   
-                     <div className="booking-page__date-modal">
+                     {/* <div className="booking-page__date-modal">
       
                       <DateSelector navLayout="around"/>
                                            <div className="booking-page__modal-footer">
     <button className="booking-page__cancel-btn">Cancel</button>
     <button className="booking-page__done-btn">Done</button>
   </div>
-                  </div>
+                  </div> */}
             {/* <div className="booking-page__duration-modal">
-  
+    <h2 className="bookin-page__duration-modal-text">Select Duration</h2>
                 <DurationSelector/>
+              
                 <div className="booking-page__modal-footer">
     <button className="booking-page__cancel-btn">Cancel</button>
     <button className="booking-page__done-btn">Done</button>
   </div>
                 </div> */}
-                {/* <div className="booking-page__participant-modal">
+                <div className="booking-page__participant-modal">
                <ParticipantSelector/>
-                </div> */}
+                </div>
 
 
 
