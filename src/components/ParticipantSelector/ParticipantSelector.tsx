@@ -4,6 +4,10 @@ import adultIcon from "../../assets//booking-icons/adult-icon.svg"
 import childIcon from "../../assets//booking-icons/child-icon.svg"
  
 
+type GuestHandlerParams = {
+  guest: "adults" | "children";
+  oper: "plus" | "minus";
+};
 
 
 export function ParticipantSelector (){
@@ -12,22 +16,20 @@ export function ParticipantSelector (){
  const selectedAdults =  guests.adults > 0 ?  "participant-selector__counter-text--selected" : "";
  const selectedChildren = guests.children > 0 ?  "participant-selector__counter-text--selected" : "";
 
-const handleGuests = (guest,oper) => {
+const handleGuests = ({guest,oper}:GuestHandlerParams) => {
 if(oper === "plus" && guests[guest] < 6){
   setGuests((prev)=>({
     ...prev,
     [guest]:prev[guest] + 1
   }))
 }
-if(oper === "minus" && guests[guest] >0){
+if(oper === "minus" && guests[guest] > 0){
   setGuests((prev)=>({
     ...prev,
     [guest]:prev[guest] - 1
   }))
 }
 }
-
-
   return (
   <section className="participant-selector">
     <div className="participant-selector__total">
@@ -46,9 +48,9 @@ if(oper === "minus" && guests[guest] >0){
          </div>
 
         <div className="participant-selector__counter">
-         <button onClick={() => handleGuests("adults","minus")} className="participant-selector__counter-btn">-</button>
+         <button onClick={() => handleGuests({guest:"adults",oper:"minus"})} className="participant-selector__counter-btn">-</button>
           <span className={`participant-selector__counter-text ${selectedAdults ? selectedAdults : ""}`} >{guests.adults}</span>
-          <button onClick={() => handleGuests("adults","plus")} className="participant-selector__counter-btn">+</button>
+          <button onClick={() => handleGuests({guest:"adults",oper:"plus"})} className="participant-selector__counter-btn">+</button>
         </div>
       </div>
 
@@ -62,9 +64,9 @@ if(oper === "minus" && guests[guest] >0){
         </div>
 
         <div className="participant-selector__counter">
-          <button onClick={() => handleGuests("children","minus")} className="participant-selector__counter-btn">-</button>
+          <button onClick={() => handleGuests({guest:"children",oper:"minus"})} className="participant-selector__counter-btn">-</button>
           <span className={`participant-selector__counter-text ${selectedChildren ? selectedChildren : ""}`}>{guests.children}</span>
-          <button onClick={() => handleGuests("children","plus")} className="participant-selector__counter-btn">+</button>
+          <button onClick={() => handleGuests({guest:"children",oper:"plus"})} className="participant-selector__counter-btn">+</button>
         </div>
       </div>
     </div>
