@@ -14,20 +14,34 @@
   font-family: "Roboto", sans-serif;
   font-weight: 400;
   color: #1b1b1b;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
   padding: 8px 24px;
   border: 2px solid #d1d5db77;
   border-radius: 8px;
   background-color: #fff;
   cursor: pointer;
   font-size: 18px;
-  gap: 4px;
 }
 
 .duration__item--selected {
   border: 2px solid rgb(91, 184, 255);
   background-color: #eff6ff;
   font-weight: 600;
+}
+
+@media screen and (max-width: 620px) {
+  .duration__item {
+    padding: 8px 20px;
+  }
+}
+@media screen and (max-width: 487px) {
+  .duration__items {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin: 0 0 8px 0;
+  }
+
+  .duration__item {
+    padding: 8px 10px;
+  }
 }

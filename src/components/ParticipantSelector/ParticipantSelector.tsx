@@ -49,9 +49,12 @@ export function ParticipantSelector (){
       </div>
     </div>
 
-    <p className="participant-selector__hint">
+    {/* <p className="participant-selector__hint">
       Up to 6 guests per room.
-    </p>
+    </p>            */}
+    
+    
+
   </section>
 );
 }

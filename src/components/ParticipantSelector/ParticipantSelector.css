@@ -2,6 +2,7 @@
   width: 100%;
   font-family: "Roboto", sans-serif;
   color: #212121;
+  margin: 0 0 8px 0;
 }
 
 .participant-selector__title {
@@ -95,15 +96,4 @@
   font-weight: 600;
   min-width: 12px;
   text-align: center;
-}
-
-.participant-selector__hint {
-  margin: 20px 0 0;
-  padding-top: 8px;
-  border-top: 1px solid #e5e5e5;
-  font-family: "Roboto", sans-serif;
-  font-weight: 400;
-  color: #777777;
-  font-size: 14px;
-  color: #777777;
 }
