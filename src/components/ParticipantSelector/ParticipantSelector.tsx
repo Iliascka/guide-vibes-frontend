@@ -6,7 +6,12 @@ import childIcon from "../../assets//booking-icons/child-icon.svg"
 
 
 export function ParticipantSelector (){
-    const [guests, setGuests] = useState <Record<string,number>>({ adults: 2, children: 0 });
+    const [guests, setGuests] = useState <Record<string,number>>({ adults: 2, children: 0});
+
+ const selectedAdults =  guests.adults > 0 ?  "participant-selector__counter-text--selected" : "";
+ const selectedChildren = guests.children > 0 ?  "participant-selector__counter-text--selected" : "";
+
+
 
   return (
   <section className="participant-selector">
@@ -27,8 +32,8 @@ export function ParticipantSelector (){
 
         <div className="participant-selector__counter">
           <button className="participant-selector__counter-btn">-</button>
-          <span>{guests.adults}</span>
-          <button className="participant-selector__counter-btn-pl">+</button>
+          <span className={`participant-selector__counter-text ${selectedAdults ? selectedAdults : ""}`} >{guests.adults}</span>
+          <button className="participant-selector__counter-btn">+</button>
         </div>
       </div>
 
@@ -43,8 +48,8 @@ export function ParticipantSelector (){
 
         <div className="participant-selector__counter">
           <button className="participant-selector__counter-btn">-</button>
-          <span>{guests.children}</span>
-          <button className="participant-selector__counter-btn-pl">+</button>
+          <span className={`participant-selector__counter-text ${selectedChildren ? selectedChildren : ""}`}>{guests.children}</span>
+          <button className="participant-selector__counter-btn">+</button>
         </div>
       </div>
     </div>

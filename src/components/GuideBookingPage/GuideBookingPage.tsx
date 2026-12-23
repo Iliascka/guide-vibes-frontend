@@ -17,14 +17,14 @@ export function GuideBookingPage(){
         <section className="booking-page">
             <div className="booking-page__container">
   
-                     <div className="booking-page__date-modal">
+                     {/* <div className="booking-page__date-modal">
       
                       <DateSelector navLayout="around"/>
                                            <div className="booking-page__modal-footer">
     <button className="booking-page__cancel-btn">Cancel</button>
     <button className="booking-page__done-btn">Done</button>
   </div>
-                  </div>
+                  </div> */}
             {/* <div className="booking-page__duration-modal">
     <h2 className="bookin-page__duration-modal-text">3 hours</h2>
                 <DurationSelector/>
@@ -39,7 +39,7 @@ export function GuideBookingPage(){
                 </div> */}
 
 
-                {/* <div className="booking-page__participant-modal">
+                <div className="booking-page__participant-modal">
                <ParticipantSelector/>
                <div className="booking-page__modal-footer-container">
          <p className="booking-page__modal-footer-hint"> Up to 6 guests per tour.</p> 
@@ -48,7 +48,7 @@ export function GuideBookingPage(){
     <button className="booking-page__done-btn">Done</button>
   </div>
   </div>
-                </div> */}
+                </div>
 
 
 
