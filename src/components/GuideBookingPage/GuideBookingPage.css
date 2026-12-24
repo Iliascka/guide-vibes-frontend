@@ -39,7 +39,7 @@
   display: flex;
 }
 
-.booking-page__modal-footer-container {
+/* .booking-page__modal-footer-container {
   display: flex;
   flex-direction: column;
   border-top: 1px solid #e5e5e5;
@@ -53,9 +53,8 @@
   align-items: center;
   gap: 20px;
   width: 100%;
-  /* border-top: 1px solid #e5e5e5;
-  padding-top: 8px; */
-}
+
+} */
 
 .booking-page__modal-footer-hint {
   margin: 0 0 8px 0;
@@ -68,7 +67,7 @@
   color: #777777;
 }
 
-.booking-page__cancel-btn,
+/* .booking-page__cancel-btn,
 .booking-page__done-btn {
   padding: 10px 20px;
   border-radius: 8px;
@@ -83,6 +82,12 @@
   color: rgb(85, 85, 85);
 }
 
+.booking-page__done-btn {
+  border: none;
+  background-color: rgb(255, 146, 46);
+  color: white;
+} */
+
 .bookin-page__duration-modal-text {
   font-family: "Roboto", sans-serif;
   align-self: flex-start;
@@ -95,12 +100,6 @@
   width: fit-content;
   border-radius: 6px;
   min-width: 64px;
-}
-
-.booking-page__done-btn {
-  border: none;
-  background-color: rgb(255, 146, 46);
-  color: white;
 }
 
 .booking-page__container {

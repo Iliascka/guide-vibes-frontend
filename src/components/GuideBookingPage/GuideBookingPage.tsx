@@ -32,10 +32,11 @@ const durationTotal = `${selectedDuration} ${selectedDuration === 1 ? "hour" : '
                      <div className={`booking-page__date-modal ${activePopUp === "date" ? "booking-page__date-modal--visible" : ""}`} >
       
                       <DateSelector navLayout="around"/>
+                        <div className="booking-page__modal-footer-container">
                                            <div className="booking-page__modal-footer">
     <button className="booking-page__cancel-btn">Cancel</button>
     <button className="booking-page__done-btn">Done</button>
-  </div>
+  </div></div>
                   </div>
 
             <div className={`booking-page__duration-modal ${activePopUp === "duration" ? "booking-page__date-modal--visible" : ""}`}>

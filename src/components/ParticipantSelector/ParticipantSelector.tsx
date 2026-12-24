@@ -75,12 +75,6 @@ return prev;
       </div>
     </div>
 
-    {/* <p className="participant-selector__hint">
-      Up to 6 guests per room.
-    </p>            */}
-    
-    
-
   </section>
 );
 }
