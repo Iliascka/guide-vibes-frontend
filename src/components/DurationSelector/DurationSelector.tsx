@@ -1,14 +1,14 @@
 import "./DurationSelector.css";
-import { useState } from "react";
+
 
 const durationList = [1,2,3,4,5,6,7,8,9];
+    type DurationSelectorProps = {
+        selectedDuration:number;
+        handleDuration:(item:number) => void;
+      }
 
-
-export function DurationSelector () {
-    const [selectedDuration,setSelectedDuration] = useState(0);
-    const handleDuration = (item:number) => {
-        setSelectedDuration(item)
-    };
+export function DurationSelector ({handleDuration,selectedDuration}:DurationSelectorProps) {
+  
     return(
         <section className="duration">
         <ul className="duration__items">

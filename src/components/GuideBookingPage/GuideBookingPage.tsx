@@ -6,12 +6,20 @@ import participantsIcon from "../../assets/booking-icons/participants-icon.svg";
 import durationIcon from "../../assets/booking-icons/duration-icon.svg";
 import { RatingStars } from "../RatingStars/RatingStars";
 import { DurationSelector } from "../DurationSelector/DurationSelector";
+import { useState } from "react";
 import {DateSelector} from "../DateSelector/DateSelector";
 import { ParticipantSelector } from "../ParticipantSelector/ParticipantSelector";
 import modalClose from "../../assets/closeBtnDark.png"
 
 
 export function GuideBookingPage(){
+  
+     const [selectedDuration,setSelectedDuration] = useState<number>(0);
+    const handleDuration = (item:number) => {
+        setSelectedDuration(item)
+    };
+const durationTotal = `${selectedDuration} ${selectedDuration === 1 ? "hour" : 'hours'} `
+
     return(
   
         <section className="booking-page">
@@ -25,9 +33,10 @@ export function GuideBookingPage(){
     <button className="booking-page__done-btn">Done</button>
   </div>
                   </div> */}
-            {/* <div className="booking-page__duration-modal">
-    <h2 className="bookin-page__duration-modal-text">3 hours</h2>
-                <DurationSelector/>
+
+            <div className="booking-page__duration-modal">
+    <h2 className="bookin-page__duration-modal-text">{durationTotal}</h2>
+                <DurationSelector handleDuration={handleDuration} selectedDuration={selectedDuration}/>
               
              <div className="booking-page__modal-footer-container">
          <p className="booking-page__modal-footer-hint"> Maximum duration: 9 hours.</p> 
@@ -36,10 +45,9 @@ export function GuideBookingPage(){
     <button className="booking-page__done-btn">Done</button>
   </div>
   </div>
-                </div> */}
+                </div>
 
-
-                <div className="booking-page__participant-modal">
+                {/* <div className="booking-page__participant-modal">
                <ParticipantSelector/>
                <div className="booking-page__modal-footer-container">
          <p className="booking-page__modal-footer-hint"> Up to 6 guests per tour.</p> 
@@ -48,7 +56,7 @@ export function GuideBookingPage(){
     <button className="booking-page__done-btn">Done</button>
   </div>
   </div>
-                </div>
+                </div> */}
 
 
 
