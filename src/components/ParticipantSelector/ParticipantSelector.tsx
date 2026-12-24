@@ -17,18 +17,23 @@ export function ParticipantSelector (){
  const selectedChildren = guests.children > 0 ?  "participant-selector__counter-text--selected" : "";
 
 const handleGuests = ({guest,oper}:GuestHandlerParams) => {
-if(oper === "plus" && guests[guest] < 6){
-  setGuests((prev)=>({
+  setGuests((prev)=>{
+      const totalGuests = prev.adults + prev.children;
+   if(oper === "plus" && totalGuests < 6){
+    return{
     ...prev,
     [guest]:prev[guest] + 1
-  }))
-}
-if(oper === "minus" && guests[guest] > 0){
-  setGuests((prev)=>({
+  }}
+   if(oper === "minus" && prev[guest] > 0){
+    return {
     ...prev,
     [guest]:prev[guest] - 1
-  }))
-}
+  }}
+return prev;
+})
+
+
+
 }
   return (
   <section className="participant-selector">
