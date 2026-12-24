@@ -15,8 +15,9 @@ export function ParticipantSelector (){
 
  const selectedAdults =  guests.adults > 0 ?  "participant-selector__counter-text--selected" : "";
  const selectedChildren = guests.children > 0 ?  "participant-selector__counter-text--selected" : "";
-
+   let selectorTotal =`${guests.adults + guests.children} ${guests.children + guests.adults === 1 ? "guest" : "guests"}`;
 const handleGuests = ({guest,oper}:GuestHandlerParams) => {
+    
   setGuests((prev)=>{
       const totalGuests = prev.adults + prev.children;
    if(oper === "plus" && totalGuests < 6){
@@ -32,13 +33,11 @@ const handleGuests = ({guest,oper}:GuestHandlerParams) => {
 return prev;
 })
 
-
-
 }
   return (
   <section className="participant-selector">
     <div className="participant-selector__total">
-      {guests.adults + guests.children} guests
+      {selectorTotal}
     </div>
 
     <div className="participant-selector__options">
