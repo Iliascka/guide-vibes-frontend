@@ -1,7 +1,7 @@
 import "./BookingModalFooter.css"
 
 type BookingModalFooterProps = {
-hint:string;
+hint?:string;
  onCancel: () => void;
   onDone: () => void;
 }
@@ -9,10 +9,10 @@ hint:string;
 export function BookingModalFooter({hint,onCancel,onDone}:BookingModalFooterProps){ 
 return (
 < div className="booking-modal-footer__container">
-        <p className="booking-page__modal-footer-hint"> {hint}</p>   
+      { hint && <p className="booking-page__modal-footer-hint"> {hint}</p>  } 
 <div className="booking-modal-footer__box">
-    <button className="booking-modal-footer__cancel-btn">Cancel</button>
-    <button className="booking-modal-footer__done-btn">Done</button>
+    <button type="button" onClick={onCancel} className="booking-modal-footer__cancel-btn">Cancel</button>
+    <button type="button" onClick={onDone} className="booking-modal-footer__done-btn">Done</button>
   </div>
  </ div>) 
 }

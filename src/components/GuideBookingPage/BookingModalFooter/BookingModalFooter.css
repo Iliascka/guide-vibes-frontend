@@ -6,7 +6,7 @@
   padding-top: 8px;
 }
 
-.booking-page-modal__footer__box {
+.booking-modal-footer__box {
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -16,8 +16,6 @@
 
 .booking-modal-footer__hint {
   margin: 0 0 8px 0;
-  /* padding-top: 8px; */
-  /* border-top: 1px solid #e5e5e5; */
   font-family: "Roboto", sans-serif;
   font-weight: 400;
   color: #777777;

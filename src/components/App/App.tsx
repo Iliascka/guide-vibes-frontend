@@ -7,8 +7,8 @@ import { Footer } from "../Footer/Footer";
 import { GuideProfilePage } from "../GuideProfilePage/GuideProfilePage";
 import { GuideBookingPage } from "../GuideBookingPage/GuideBookingPage";
 import { ScrollToTop } from "../ScrollToTop/ScrollToTop";
-
-
+// Up to 6 guests per tour.
+// Maximum duration: 9 hours.
 
 export function App(){
 
