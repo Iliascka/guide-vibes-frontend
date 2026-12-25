@@ -9,6 +9,7 @@
   width: fit-content;
   border-radius: 6px;
   min-width: 80px;
+  max-width: 153px;
   text-align: center;
   order: -1;
   align-self: flex-start;
