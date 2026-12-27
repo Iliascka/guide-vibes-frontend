@@ -16,6 +16,8 @@ export function GuideBookingPage(){
 
 type PopUpOpenProp = "date" | "duration" | "participants" | "";
 const [activePopUp,setActivePopUp] = useState<PopUpOpenProp>("");
+  const [selected, setSelected] = useState<Date>();
+const [bookingBtnText,setBookingBtnText] = useState<String>("Date");
 const handleBookingPopUp = (popUp:PopUpOpenProp) => {
   setActivePopUp(popUp);
 }
@@ -38,17 +40,17 @@ const durationTotal = `${selectedDuration} ${selectedDuration === 1 ? "hour" : '
   
                      <div className={`booking-page__date-modal ${activePopUp === "date" ? "booking-page__date-modal--visible" : ""}`} >
       
-                      <DateSelector navLayout="around"/>
+                      <DateSelector selected={selected} setSelected={setSelected}  navLayout="around"/>
                             <BookingModalFooter onCancel={handleCancelBtn} onDone={handleDoneBtn}/>
                   </div>
 
-            <div className={`booking-page__duration-modal ${activePopUp === "duration" ? "booking-page__date-modal--visible" : ""}`}>
+            <div className={`booking-page__duration-modal ${activePopUp === "duration" ? "booking-page__duration-modal--visible" : ""}`}>
     <h2 className="bookin-page__duration-modal-text">{durationTotal}</h2>
                 <DurationSelector handleDuration={handleDuration} selectedDuration={selectedDuration}/>
       <BookingModalFooter onCancel={handleCancelBtn} onDone={handleDoneBtn}  hint={"Maximum duration: 9 hours."}/>
                 </div>
 
-                <div className={`booking-page__participant-modal ${activePopUp === "participants" ? "booking-page__date-modal--visible" : ""}`}>
+                <div className={`booking-page__participant-modal ${activePopUp === "participants" ? "booking-page__participant-modal--visible" : ""}`}>
                <ParticipantSelector/>
                   <BookingModalFooter onCancel={handleCancelBtn}  onDone={handleDoneBtn}  hint={"Up to 6 guests per tour."} />
                 </div>
@@ -74,7 +76,7 @@ const durationTotal = `${selectedDuration} ${selectedDuration === 1 ? "hour" : '
                 <div className="booking-page__btns">
                 <button onClick={() => handleBookingPopUp("date")} className="booking-page__date-button">
                     <img src={dateIcon} alt="" className="booking-page__date-icon" />
-                    <span className="booking-page__date-text">Date </span>
+                    <span className="booking-page__date-text">{bookingBtnText} </span>
                     <img src={chevronIcon} alt="" className="booking-page__chevron-icon" />
                 </button>
                 <button onClick={() => handleBookingPopUp("duration")} className="booking-page__duration-button">

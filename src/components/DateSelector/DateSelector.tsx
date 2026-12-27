@@ -4,14 +4,16 @@ import "@daypicker/react/style.css";
 import "./DateSelector.css"
 
 type DateSelectorProps = {
-  navLayout:"around"
+  navLayout:"around";
+  selected: Date | undefined;
+  setSelected : React.Dispatch<React.SetStateAction<string | undefined>>
 }
 
 
 
 
-export function DateSelector({navLayout}:DateSelectorProps) {
-  const [selected, setSelected] = useState<Date>();
+export function DateSelector({selected,setSelected,navLayout}:DateSelectorProps) {
+
   const maxDate = new Date();
 maxDate.setMonth(maxDate.getMonth() + 2) ;
 
