@@ -10,26 +10,58 @@ import { useState } from "react";
 import {DateSelector} from "../DateSelector/DateSelector";
 import { ParticipantSelector } from "../ParticipantSelector/ParticipantSelector";
 import { BookingModalFooter } from "./BookingModalFooter/BookingModalFooter";
+ import type {  GuestHandlerParams} from "../ParticipantSelector/ParticipantSelector"
 
 
 export function GuideBookingPage(){
-
+type ButtonBookingText = {
+    date:string;
+    duration:string;
+    }
 type PopUpOpenProp = "date" | "duration" | "participants" | "";
 const [activePopUp,setActivePopUp] = useState<PopUpOpenProp>("");
 const [selected, setSelected] = useState<Date>();
-const [bookingBtnText,setBookingBtnText] = useState<String>("Date");
+
+//Duration PopUp
+const [selectedDuration,setSelectedDuration] = useState<number>(0);
+ const handleDuration = (item:number) => {
+        setSelectedDuration(item)
+    };
+const durationTotal = `${selectedDuration} ${selectedDuration === 1 ? "hour" : "hours"}`
+const [bookingBtnText,setBookingBtnText] = useState<ButtonBookingText>({date:selected?.toLocaleDateString() ?? "Date",
+    duration:durationTotal
+});
+
+//Participant PopUp
+
+  const [guests, setGuests] = useState <Record<string,number>>({ adults: 2,children: 0});
+
+ const selectedAdults =  guests.adults > 0 ?  "participant-selector__counter-text--selected" : "";
+ const selectedChildren = guests.children > 0 ?  "participant-selector__counter-text--selected" : "";
+let selectorTotal =`${guests.adults + guests.children} ${guests.children + guests.adults === 1 ? "guest" : "guests"}`;
+const handleGuests = ({guest,oper}:GuestHandlerParams) => { 
+  setGuests((prev)=>{
+      const totalGuests = prev.adults + prev.children;
+   if(oper === "plus" && totalGuests < 6){
+    return{
+    ...prev,
+    [guest]:prev[guest] + 1
+  }}
+   if(oper === "minus" && prev[guest] > 0){
+    return {
+    ...prev,
+    [guest]:prev[guest] - 1
+  }}
+return prev;
+})
+
+}
+
+
 
 const handleBookingPopUp = (popUp:PopUpOpenProp) => {
   setActivePopUp(popUp);
 }
-    const handleDoneBtn = () =>{
-        if(selected){
-  setBookingBtnText(selected.toLocaleDateString())
-     handleClosePopUp();
-        }
-   
-        
-    };
     const handleCancelBtn = () =>{
         handleClosePopUp();
     };
@@ -38,14 +70,22 @@ const handleBookingPopUp = (popUp:PopUpOpenProp) => {
            setActivePopUp("");
     }
 
-
-const [selectedDuration,setSelectedDuration] = useState<number>(0);
- const handleDuration = (item:number) => {
-        setSelectedDuration(item)
-    };
-
-const durationTotal = `${selectedDuration} ${selectedDuration === 1 ? "hour" : 'hours'} `
-
+    const handleDoneBtn = (popUp:string) =>{ 
+        if(popUp === "date" && selected){
+  setBookingBtnText({...bookingBtnText,date:selected.toLocaleDateString()})
+     handleClosePopUp();
+        }
+        if(popUp === "duration" && selectedDuration){
+  setBookingBtnText({...bookingBtnText,duration:durationTotal})
+     handleClosePopUp();
+     };
+}
+    
+//         if(popUp === "paritcipants" && selected){
+//   setBookingBtnText(selected.toLocaleDateString())
+//      handleClosePopUp();
+//         }
+   
     return(
   
         <section className="booking-page">
@@ -54,18 +94,18 @@ const durationTotal = `${selectedDuration} ${selectedDuration === 1 ? "hour" : '
                      <div className={`booking-page__date-modal ${activePopUp === "date" ? "booking-page__date-modal--visible" : ""}`} >
       
                       <DateSelector selected={selected} setSelected={setSelected}  navLayout="around"/>
-                            <BookingModalFooter onCancel={handleCancelBtn} onDone={handleDoneBtn}/>
+                            <BookingModalFooter onCancel={handleCancelBtn} onDone={ () => handleDoneBtn("date")}/>
                   </div>
 
             <div className={`booking-page__duration-modal ${activePopUp === "duration" ? "booking-page__duration-modal--visible" : ""}`}>
     <h2 className="bookin-page__duration-modal-text">{durationTotal}</h2>
                 <DurationSelector handleDuration={handleDuration} selectedDuration={selectedDuration}/>
-      <BookingModalFooter onCancel={handleCancelBtn} onDone={handleDoneBtn}  hint={"Maximum duration: 9 hours."}/>
+      <BookingModalFooter onCancel={handleCancelBtn} onDone={ () => handleDoneBtn("duration")}  hint={"Maximum duration: 9 hours."}/>
                 </div>
 
                 <div className={`booking-page__participant-modal ${activePopUp === "participants" ? "booking-page__participant-modal--visible" : ""}`}>
-               <ParticipantSelector/>
-                  <BookingModalFooter onCancel={handleCancelBtn}  onDone={handleDoneBtn}  hint={"Up to 6 guests per tour."} />
+               <ParticipantSelector selectorTotal={selectorTotal} selectedAdults={selectedAdults} selectedChildren={selectedChildren} guests={guests} handleGuests={handleGuests} />
+                  <BookingModalFooter onCancel={handleCancelBtn}  onDone={ () => handleDoneBtn("participants")}  hint={"Up to 6 guests per tour."} />
                 </div>
 
                 <div className="booking-page__header">
@@ -89,12 +129,12 @@ const durationTotal = `${selectedDuration} ${selectedDuration === 1 ? "hour" : '
                 <div className="booking-page__btns">
                 <button onClick={() => handleBookingPopUp("date")} className="booking-page__date-button">
                     <img src={dateIcon} alt="" className="booking-page__date-icon" />
-                    <span className="booking-page__date-text">{bookingBtnText} </span>
+                    <span className="booking-page__date-text">{bookingBtnText.date} </span>
                     <img src={chevronIcon} alt="" className="booking-page__chevron-icon" />
                 </button>
                 <button onClick={() => handleBookingPopUp("duration")} className="booking-page__duration-button">
                     <img src={durationIcon} alt="" className="booking-page__duration-icon" />
-                    <span className="booking-page__duration-text">Duration</span>
+                    <span className="booking-page__duration-text">{bookingBtnText.duration === "0 hours" ? "Duration" : bookingBtnText.duration}</span>
                     <img src={chevronIcon} alt="" className="booking-page__chevron-icon" />
                 </button>
                 
@@ -111,4 +151,5 @@ const durationTotal = `${selectedDuration} ${selectedDuration === 1 ? "hour" : '
             
         </section>
     ) 
+
 }

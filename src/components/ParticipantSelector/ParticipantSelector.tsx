@@ -2,37 +2,29 @@ import "./ParticipantSelector.css"
 import { useState } from "react";
 import adultIcon from "../../assets//booking-icons/adult-icon.svg"
 import childIcon from "../../assets//booking-icons/child-icon.svg"
- 
 
-type GuestHandlerParams = {
+
+export type GuestHandlerParams = {
   guest: "adults" | "children";
   oper: "plus" | "minus";
 };
 
 
-export function ParticipantSelector (){
-    const [guests, setGuests] = useState <Record<string,number>>({ adults: 2,children: 0});
+type ParticipantSelectorParams = {
+  selectorTotal:string;
+  guests:Record<string,number>
+  handleGuests:(params:GuestHandlerParams) => void;
+  selectedAdults:string;
+ selectedChildren:string;
 
- const selectedAdults =  guests.adults > 0 ?  "participant-selector__counter-text--selected" : "";
- const selectedChildren = guests.children > 0 ?  "participant-selector__counter-text--selected" : "";
-let selectorTotal =`${guests.adults + guests.children} ${guests.children + guests.adults === 1 ? "guest" : "guests"}`;
-const handleGuests = ({guest,oper}:GuestHandlerParams) => { 
-  setGuests((prev)=>{
-      const totalGuests = prev.adults + prev.children;
-   if(oper === "plus" && totalGuests < 6){
-    return{
-    ...prev,
-    [guest]:prev[guest] + 1
-  }}
-   if(oper === "minus" && prev[guest] > 0){
-    return {
-    ...prev,
-    [guest]:prev[guest] - 1
-  }}
-return prev;
-})
 
 }
+export function ParticipantSelector ({selectorTotal,
+  guests,
+handleGuests,
+selectedAdults,
+selectedChildren}:ParticipantSelectorParams){
+
   return (
   <section className="participant-selector">
     <div className="participant-selector__total">
