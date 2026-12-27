@@ -6,12 +6,12 @@ import participantsIcon from "../../assets/booking-icons/participants-icon.svg";
 import durationIcon from "../../assets/booking-icons/duration-icon.svg";
 import { RatingStars } from "../RatingStars/RatingStars";
 import { DurationSelector } from "../DurationSelector/DurationSelector";
-import { useState } from "react";
+import { useState,useRef } from "react";
 import {DateSelector} from "../DateSelector/DateSelector";
 import { ParticipantSelector } from "../ParticipantSelector/ParticipantSelector";
 import { BookingModalFooter } from "./BookingModalFooter/BookingModalFooter";
  import type {GuestHandlerParams} from "../ParticipantSelector/ParticipantSelector"
-import { se } from "@daypicker/react/locale";
+
 
 
 export function GuideBookingPage(){
@@ -50,7 +50,7 @@ return prev;
 }
 
 type ButtonBookingText = {
-    date:string;
+    date:string | undefined
     duration:string;
     participants:string;
     }
@@ -58,34 +58,49 @@ const [bookingBtnText,setBookingBtnText] = useState<ButtonBookingText>({date:sel
     duration:durationTotal,
     participants:selectorTotal
 });
-
-const handleBookingPopUp = (popUp:PopUpOpenProp) => {
-  setActivePopUp(popUp);
-}
-    const handleCancelBtn = () =>{
-        handleClosePopUp();
-    };
-
     const handleClosePopUp = () =>{
            setActivePopUp("");
     }
 
-    const handleDoneBtn = (popUp:string) =>{ 
-          console.log("Clicked");
-        if(popUp === "date" && selected){
-          
-  setBookingBtnText({...bookingBtnText,date:selected.toLocaleDateString()})
-     handleClosePopUp();
+const handleBookingPopUp = (popUp:PopUpOpenProp) => {
+  setActivePopUp(popUp);
+}
+ const selectionDate = useRef<Date | undefined>(undefined);
+    const handleCancelBtn = (popUp:PopUpOpenProp) =>{
+        if(popUp === "date"){
+            setSelected(selectionDate.current)
+            setBookingBtnText({...bookingBtnText,date:selectionDate.current?.toLocaleDateString() ?? "Date"})
+            handleClosePopUp();
+        }
+        if(popUp === "duration"){
+            setBookingBtnText({...bookingBtnText,duration:"0 hours"})
+              setSelectedDuration(0);
+            handleClosePopUp();
+     };
+        if(popUp === "participants"){
+            setBookingBtnText({...bookingBtnText,participants:"0 guests"})
+            handleClosePopUp();
+        }
+    };
+
+    const handleDoneBtn = (popUp:PopUpOpenProp) =>{ 
+        if(popUp === "date" && selected){    
+       selectionDate.current = selected;
+           
+            setBookingBtnText({...bookingBtnText,date:selected.toLocaleDateString()})
+            handleClosePopUp();
+             
         }
         if(popUp === "duration" && selectedDuration){
-  setBookingBtnText({...bookingBtnText,duration:durationTotal})
-     handleClosePopUp();
+             setBookingBtnText({...bookingBtnText,duration:durationTotal})
+              handleClosePopUp();
      };
         if(popUp === "participants" && (guests.children + guests.adults)){
-  setBookingBtnText({...bookingBtnText,participants:selectorTotal})
-     handleClosePopUp();
+            setBookingBtnText({...bookingBtnText,participants:selectorTotal})
+             handleClosePopUp();
         }
    }
+
   
     return(
   
@@ -95,18 +110,18 @@ const handleBookingPopUp = (popUp:PopUpOpenProp) => {
                      <div className={`booking-page__date-modal ${activePopUp === "date" ? "booking-page__date-modal--visible" : ""}`} >
       
                       <DateSelector selected={selected} setSelected={setSelected}  navLayout="around"/>
-                            <BookingModalFooter disabled={!selected ? true : false} onCancel={handleCancelBtn} onDone={ () => handleDoneBtn("date")}/>
+                            <BookingModalFooter disabled={!selected ? true : false} onCancel={() => handleCancelBtn("date")} onDone={ () => handleDoneBtn("date")}/>
                   </div>
 
             <div className={`booking-page__duration-modal ${activePopUp === "duration" ? "booking-page__duration-modal--visible" : ""}`}>
     <h2 className="bookin-page__duration-modal-text">{durationTotal}</h2>
                 <DurationSelector handleDuration={handleDuration} selectedDuration={selectedDuration}/>
-      <BookingModalFooter disabled={!selectedDuration ? true : false}  onCancel={handleCancelBtn} onDone={ () => handleDoneBtn("duration")}  hint={"Maximum duration: 9 hours."}/>
+      <BookingModalFooter disabled={!selectedDuration ? true : false}  onCancel={() => handleCancelBtn("duration")} onDone={ () => handleDoneBtn("duration")}  hint={"Maximum duration: 9 hours."}/>
                 </div>
 
                 <div className={`booking-page__participant-modal ${activePopUp === "participants" ? "booking-page__participant-modal--visible" : ""}`}>
                <ParticipantSelector selectorTotal={selectorTotal} selectedAdults={selectedAdults} selectedChildren={selectedChildren} guests={guests} handleGuests={handleGuests} />
-                  <BookingModalFooter disabled={!(guests.children + guests.adults) ? true : false}  onCancel={handleCancelBtn}  onDone={ () => handleDoneBtn("participants")}  hint={"Up to 6 guests per tour."} />
+                  <BookingModalFooter disabled={!(guests.children + guests.adults) ? true : false}  onCancel={() => handleCancelBtn("participants")}  onDone={ () => handleDoneBtn("participants")}  hint={"Up to 6 guests per tour."} />
                 </div>
 
                 <div className="booking-page__header">
@@ -145,7 +160,7 @@ const handleBookingPopUp = (popUp:PopUpOpenProp) => {
                     <img src={chevronIcon} alt="chevron-icon" className="booking-page__chevron-icon" />
                 </button>
                 </div>
-                <button  className={`booking-page__submit-btn ${!(selected && selectedDuration && (guests.children + guests.adults)) ? "booking-page__submit-btn--disabled" : ""  }`}>Proceed to Payment</button>
+                <button disabled={!(selected && selectedDuration && (guests.children + guests.adults))}  className={`booking-page__submit-btn ${!(selected && selectedDuration && (guests.children + guests.adults)) ? "booking-page__submit-btn--disabled" : ""  }`}>Proceed to Payment</button>
                 
             </div>
         
