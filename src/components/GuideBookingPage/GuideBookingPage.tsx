@@ -11,6 +11,7 @@ import {DateSelector} from "../DateSelector/DateSelector";
 import { ParticipantSelector } from "../ParticipantSelector/ParticipantSelector";
 import { BookingModalFooter } from "./BookingModalFooter/BookingModalFooter";
  import type {GuestHandlerParams} from "../ParticipantSelector/ParticipantSelector"
+import { se } from "@daypicker/react/locale";
 
 
 export function GuideBookingPage(){
@@ -23,7 +24,8 @@ const [selected, setSelected] = useState<Date>();
 const [selectedDuration,setSelectedDuration] = useState<number>(0);
 const durationTotal = `${selectedDuration} ${selectedDuration === 1 ? "hour" : "hours"}`
  const handleDuration = (item:number) => {
-        setSelectedDuration(item)
+        // setSelectedDuration(item)
+        setSelectedDuration((prev)=>  item === prev ? 0 : item);
     };
 //Participant PopUp
 const [guests, setGuests] = useState <Record<string,number>>({ adults: 0,children: 0});
@@ -69,7 +71,9 @@ const handleBookingPopUp = (popUp:PopUpOpenProp) => {
     }
 
     const handleDoneBtn = (popUp:string) =>{ 
+          console.log("Clicked");
         if(popUp === "date" && selected){
+          
   setBookingBtnText({...bookingBtnText,date:selected.toLocaleDateString()})
      handleClosePopUp();
         }
@@ -77,7 +81,7 @@ const handleBookingPopUp = (popUp:PopUpOpenProp) => {
   setBookingBtnText({...bookingBtnText,duration:durationTotal})
      handleClosePopUp();
      };
-        if(popUp === "participants" && guests.children + guests.adults){
+        if(popUp === "participants" && (guests.children + guests.adults)){
   setBookingBtnText({...bookingBtnText,participants:selectorTotal})
      handleClosePopUp();
         }
@@ -90,18 +94,18 @@ const handleBookingPopUp = (popUp:PopUpOpenProp) => {
                      <div className={`booking-page__date-modal ${activePopUp === "date" ? "booking-page__date-modal--visible" : ""}`} >
       
                       <DateSelector selected={selected} setSelected={setSelected}  navLayout="around"/>
-                            <BookingModalFooter onCancel={handleCancelBtn} onDone={ () => handleDoneBtn("date")}/>
+                            <BookingModalFooter disabled={!selected ? true : false} onCancel={handleCancelBtn} onDone={ () => handleDoneBtn("date")}/>
                   </div>
 
             <div className={`booking-page__duration-modal ${activePopUp === "duration" ? "booking-page__duration-modal--visible" : ""}`}>
     <h2 className="bookin-page__duration-modal-text">{durationTotal}</h2>
                 <DurationSelector handleDuration={handleDuration} selectedDuration={selectedDuration}/>
-      <BookingModalFooter onCancel={handleCancelBtn} onDone={ () => handleDoneBtn("duration")}  hint={"Maximum duration: 9 hours."}/>
+      <BookingModalFooter disabled={!selectedDuration ? true : false}  onCancel={handleCancelBtn} onDone={ () => handleDoneBtn("duration")}  hint={"Maximum duration: 9 hours."}/>
                 </div>
 
                 <div className={`booking-page__participant-modal ${activePopUp === "participants" ? "booking-page__participant-modal--visible" : ""}`}>
                <ParticipantSelector selectorTotal={selectorTotal} selectedAdults={selectedAdults} selectedChildren={selectedChildren} guests={guests} handleGuests={handleGuests} />
-                  <BookingModalFooter onCancel={handleCancelBtn}  onDone={ () => handleDoneBtn("participants")}  hint={"Up to 6 guests per tour."} />
+                  <BookingModalFooter disabled={!(guests.children + guests.adults) ? true : false}  onCancel={handleCancelBtn}  onDone={ () => handleDoneBtn("participants")}  hint={"Up to 6 guests per tour."} />
                 </div>
 
                 <div className="booking-page__header">

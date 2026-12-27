@@ -43,3 +43,6 @@
   background-color: rgb(255, 146, 46);
   color: white;
 }
+.booking-modal-footer__done-btn--disabled {
+  background-color: rgba(255, 147, 46, 0.555);
+}
