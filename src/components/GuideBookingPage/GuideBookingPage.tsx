@@ -86,6 +86,7 @@ const handleBookingPopUp = (popUp:PopUpOpenProp) => {
      handleClosePopUp();
         }
    }
+  
     return(
   
         <section className="booking-page">
@@ -144,7 +145,7 @@ const handleBookingPopUp = (popUp:PopUpOpenProp) => {
                     <img src={chevronIcon} alt="chevron-icon" className="booking-page__chevron-icon" />
                 </button>
                 </div>
-                <button className="booking-page__submit-btn">Proceed to Payment</button>
+                <button  className={`booking-page__submit-btn ${!(selected && selectedDuration && (guests.children + guests.adults)) ? "booking-page__submit-btn--disabled" : ""  }`}>Proceed to Payment</button>
                 
             </div>
         
@@ -153,3 +154,4 @@ const handleBookingPopUp = (popUp:PopUpOpenProp) => {
     ) 
 
 }
+
