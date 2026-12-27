@@ -6,7 +6,7 @@ import "./DateSelector.css"
 type DateSelectorProps = {
   navLayout:"around";
   selected: Date | undefined;
-  setSelected : React.Dispatch<React.SetStateAction<string | undefined>>
+  setSelected : React.Dispatch<React.SetStateAction<Date | undefined>>
 }
 
 

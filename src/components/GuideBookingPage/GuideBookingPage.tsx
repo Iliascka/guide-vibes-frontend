@@ -16,21 +16,34 @@ export function GuideBookingPage(){
 
 type PopUpOpenProp = "date" | "duration" | "participants" | "";
 const [activePopUp,setActivePopUp] = useState<PopUpOpenProp>("");
-  const [selected, setSelected] = useState<Date>();
+const [selected, setSelected] = useState<Date>();
 const [bookingBtnText,setBookingBtnText] = useState<String>("Date");
+
 const handleBookingPopUp = (popUp:PopUpOpenProp) => {
   setActivePopUp(popUp);
 }
     const handleDoneBtn = () =>{
-        setActivePopUp("");
+        if(selected){
+  setBookingBtnText(selected.toLocaleDateString())
+     handleClosePopUp();
+        }
+   
+        
     };
     const handleCancelBtn = () =>{
-        setActivePopUp("");
+        handleClosePopUp();
     };
+
+    const handleClosePopUp = () =>{
+           setActivePopUp("");
+    }
+
+
 const [selectedDuration,setSelectedDuration] = useState<number>(0);
  const handleDuration = (item:number) => {
         setSelectedDuration(item)
     };
+
 const durationTotal = `${selectedDuration} ${selectedDuration === 1 ? "hour" : 'hours'} `
 
     return(
