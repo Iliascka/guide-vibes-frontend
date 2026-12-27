@@ -10,32 +10,23 @@ import { useState } from "react";
 import {DateSelector} from "../DateSelector/DateSelector";
 import { ParticipantSelector } from "../ParticipantSelector/ParticipantSelector";
 import { BookingModalFooter } from "./BookingModalFooter/BookingModalFooter";
- import type {  GuestHandlerParams} from "../ParticipantSelector/ParticipantSelector"
+ import type {GuestHandlerParams} from "../ParticipantSelector/ParticipantSelector"
 
 
 export function GuideBookingPage(){
-type ButtonBookingText = {
-    date:string;
-    duration:string;
-    }
+
 type PopUpOpenProp = "date" | "duration" | "participants" | "";
+//Date PopUp
 const [activePopUp,setActivePopUp] = useState<PopUpOpenProp>("");
 const [selected, setSelected] = useState<Date>();
-
 //Duration PopUp
 const [selectedDuration,setSelectedDuration] = useState<number>(0);
+const durationTotal = `${selectedDuration} ${selectedDuration === 1 ? "hour" : "hours"}`
  const handleDuration = (item:number) => {
         setSelectedDuration(item)
     };
-const durationTotal = `${selectedDuration} ${selectedDuration === 1 ? "hour" : "hours"}`
-const [bookingBtnText,setBookingBtnText] = useState<ButtonBookingText>({date:selected?.toLocaleDateString() ?? "Date",
-    duration:durationTotal
-});
-
 //Participant PopUp
-
-  const [guests, setGuests] = useState <Record<string,number>>({ adults: 2,children: 0});
-
+const [guests, setGuests] = useState <Record<string,number>>({ adults: 0,children: 0});
  const selectedAdults =  guests.adults > 0 ?  "participant-selector__counter-text--selected" : "";
  const selectedChildren = guests.children > 0 ?  "participant-selector__counter-text--selected" : "";
 let selectorTotal =`${guests.adults + guests.children} ${guests.children + guests.adults === 1 ? "guest" : "guests"}`;
@@ -54,10 +45,17 @@ const handleGuests = ({guest,oper}:GuestHandlerParams) => {
   }}
 return prev;
 })
-
 }
 
-
+type ButtonBookingText = {
+    date:string;
+    duration:string;
+    participants:string;
+    }
+const [bookingBtnText,setBookingBtnText] = useState<ButtonBookingText>({date:selected?.toLocaleDateString() ?? "Date",
+    duration:durationTotal,
+    participants:selectorTotal
+});
 
 const handleBookingPopUp = (popUp:PopUpOpenProp) => {
   setActivePopUp(popUp);
@@ -79,13 +77,11 @@ const handleBookingPopUp = (popUp:PopUpOpenProp) => {
   setBookingBtnText({...bookingBtnText,duration:durationTotal})
      handleClosePopUp();
      };
-}
-    
-//         if(popUp === "paritcipants" && selected){
-//   setBookingBtnText(selected.toLocaleDateString())
-//      handleClosePopUp();
-//         }
-   
+        if(popUp === "participants" && guests.children + guests.adults){
+  setBookingBtnText({...bookingBtnText,participants:selectorTotal})
+     handleClosePopUp();
+        }
+   }
     return(
   
         <section className="booking-page">
@@ -140,7 +136,7 @@ const handleBookingPopUp = (popUp:PopUpOpenProp) => {
                 
                 <button onClick={() => handleBookingPopUp("participants")} className="booking-page__participants-button">
                     <img src={participantsIcon} alt="" className="booking-page__participants-icon" />
-                    <span className="booking-page__participants-text">Participants</span>
+                    <span className="booking-page__participants-text">{bookingBtnText.participants === "0 guests" ? "Participants" : bookingBtnText.participants}</span>
                     <img src={chevronIcon} alt="chevron-icon" className="booking-page__chevron-icon" />
                 </button>
                 </div>
