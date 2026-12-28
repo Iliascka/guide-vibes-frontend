@@ -1,7 +1,7 @@
 import { ModalWithForm } from "../ModalWithForm/ModalWithForm"
 
 export function ProfileModal() {
-    return <ModalWithForm>
+    return <ModalWithForm title="Edit Profile">
          <label className="modal__label"
               >Name
               <input
