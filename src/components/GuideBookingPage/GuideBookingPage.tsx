@@ -28,7 +28,7 @@ const durationTotal = `${selectedDuration} ${selectedDuration === 1 ? "hour" : "
         setSelectedDuration((prev)=>  item === prev ? 0 : item);
     };
 //Participant PopUp
-const [guests, setGuests] = useState <Record<string,number>>({ adults: 0,children: 0});
+const [guests, setGuests] = useState<Record<string,number>>({ adults: 0,children: 0});
  const selectedAdults =  guests.adults > 0 ?  "participant-selector__counter-text--selected" : "";
  const selectedChildren = guests.children > 0 ?  "participant-selector__counter-text--selected" : "";
 let selectorTotal =`${guests.adults + guests.children} ${guests.children + guests.adults === 1 ? "guest" : "guests"}`;
@@ -58,8 +58,7 @@ const [bookingBtnText,setBookingBtnText] = useState<ButtonBookingText>({date:sel
     duration:durationTotal,
     participants:selectorTotal
 });
- const selectionDate = useRef<Date | undefined>(undefined);
- const selectionDuration = useRef<number>(0)
+
 
     const handleClosePopUp = () =>{
            setActivePopUp("");
@@ -68,6 +67,9 @@ const [bookingBtnText,setBookingBtnText] = useState<ButtonBookingText>({date:sel
 const handleBookingPopUp = (popUp:PopUpOpenProp) => {
   setActivePopUp(popUp);
 }
+ const selectionDate = useRef<Date | undefined>(undefined);
+ const selectionDuration = useRef<number>(0)
+ const selectionParticipants = useRef<Record<string,number>>({ adults: 0,children: 0});
 
     const handleCancelBtn = (popUp:PopUpOpenProp) =>{
         if(popUp === "date"){
@@ -76,15 +78,13 @@ const handleBookingPopUp = (popUp:PopUpOpenProp) => {
             handleClosePopUp();
         }
         if(popUp === "duration"){
-           
             setSelectedDuration(selectionDuration.current)
-           
             setBookingBtnText({...bookingBtnText,duration:`${selectionDuration.current} ${selectionDuration.current  === 1 ? "hour" : "hours"}`})
-            
             handleClosePopUp();
      };
         if(popUp === "participants"){
-            setBookingBtnText({...bookingBtnText,participants:"0 guests"})
+            setGuests(selectionParticipants.current)
+            setBookingBtnText({...bookingBtnText,participants:`${selectionParticipants.current.adults + selectionParticipants.current.children} ${(selectionParticipants.current.adults + selectionParticipants.current.children) === 1 ? "guest" : "guests"}`})
             handleClosePopUp();
         }
     };
@@ -92,10 +92,8 @@ const handleBookingPopUp = (popUp:PopUpOpenProp) => {
     const handleDoneBtn = (popUp:PopUpOpenProp) =>{ 
         if(popUp === "date" && selected){    
        selectionDate.current = selected;
-    
             setBookingBtnText({...bookingBtnText,date:selected.toLocaleDateString()})
-            handleClosePopUp();
-             
+            handleClosePopUp();   
         }
         if(popUp === "duration" && selectedDuration){
             selectionDuration.current = selectedDuration
@@ -104,6 +102,7 @@ const handleBookingPopUp = (popUp:PopUpOpenProp) => {
               handleClosePopUp();
      };
         if(popUp === "participants" && (guests.children + guests.adults)){
+            selectionParticipants.current = guests;
             setBookingBtnText({...bookingBtnText,participants:selectorTotal})
              handleClosePopUp();
         }
