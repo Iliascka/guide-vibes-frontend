@@ -1,10 +1,19 @@
 .profile {
   display: flex;
+  flex-direction: column;
   padding: 34px 0 20px;
-  border-bottom: 1px solid rgba(33, 33, 33, 0.4);
   gap: 20px;
   max-width: 862px;
   margin: 0 auto 16px;
+  gap: 24px;
+}
+
+.profile__header-container {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid rgba(33, 33, 33, 0.4);
+  margin: 0;
+  padding: 16px 0;
 }
 
 .profile__content {
@@ -12,7 +21,6 @@
   flex-direction: column;
   max-width: 420px;
 }
-
 .profile__avatar {
   border-radius: 8px;
   width: 190px;
@@ -47,4 +55,11 @@
 
 .profile__btn-edit:hover {
   opacity: 1;
+}
+
+.profile__booking-text {
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-size: 22px;
+  margin: 0;
 }
