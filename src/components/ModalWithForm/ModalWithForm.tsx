@@ -1,16 +1,21 @@
 import "./ModalWithForm.css"
+import modalCloseLight from "../../assets/modal-close-dark.png"
 
-export function ModalWithForm(){
+type ModalWithFormProps = {
+    children:React.ReactNode;
+}
+
+export function ModalWithForm({children}:ModalWithFormProps){
     return(
     <div className="modal">
         <div className="modal__content">
-            <h2 className="modal__title">{"title"}</h2>
-            <button  className="modal__close">
-              <img src={"modalCloseIcon"} alt="Close" className="modal__close-icon" />
+            <h2 className="modal__title">{"Edit Profile"}</h2>
+            <button  className="modal__close-btn">
+              <img src={modalCloseLight} alt="Close" className="modal__close-icon" />
             </button>
             <form className="modal__form">
-              {"children"}
-              <div className="modal__buttons">
+              {children}
+              {/* <div className="modal__buttons">
         
                 <button type="submit" className="modal__submit" >
         
@@ -23,7 +28,8 @@ export function ModalWithForm(){
                   <span className="modal__secondary-text">or</span>{" "}
                   {"secondaryButtonText"}
                 </button>
-              </div>
+              </div> */}
+               <button className="modal__submit-btn" type="submit">Save</button>
             </form>
           </div>
     </div>

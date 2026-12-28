@@ -1,0 +1,122 @@
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* background-color: rgba(0, 0, 0, 0.3); */
+  background-color: rgba(55, 55, 55, 0.3);
+  z-index: 1;
+  /* visibility: hidden; */
+  /* opacity: 0;
+  transition:
+    visibility 0s ease-in 0.3s,
+    opacity 0.3s ease-in; */
+}
+
+.modal_is-opened {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.modal__content {
+  max-width: 560px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 1);
+  padding: 40px 42px;
+  position: relative;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.modal__title {
+  width: 100%;
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: rgba(33, 33, 33, 1);
+  margin: 0 0 36px 0;
+}
+
+.modal__close-btn {
+  position: absolute;
+  right: 42px;
+  top: 40px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.1s ease-in;
+}
+.modal__close-btn:hover {
+  opacity: 0.7;
+}
+
+.modal__form {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  width: 100%;
+  margin: auto;
+  box-sizing: border-box;
+  padding: 0;
+  justify-content: center;
+}
+
+.modal__input {
+  width: 100%;
+  padding: 16px 12px;
+  margin: 8px 0 0px;
+  border-radius: 8px;
+  border: 1px solid rgba(33, 33, 33, 0.4);
+
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.modal__label {
+  margin-bottom: 32px;
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.1;
+  color: rgba(33, 33, 33, 0.7);
+}
+
+.modal__input::placeholder {
+  color: rgba(33, 33, 33, 0.3);
+  font-family: "Roboto", sans-serif;
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 400;
+}
+
+.modal__submit-btn {
+  margin: 24px auto 0 0;
+  max-width: 156px;
+  width: 100%;
+  padding: 18px 58px;
+  background-color: rgba(33, 33, 33, 1);
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1;
+  color: rgba(252, 245, 229, 1);
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+}
