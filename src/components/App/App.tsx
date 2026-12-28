@@ -2,13 +2,12 @@ import "./App.css"
 import {Routes,Route} from "react-router-dom";
 import {Header} from "../Header/Header"
 import { Home } from "../Home/Home";
-import {useState} from "react"
 import { Footer } from "../Footer/Footer";
 import { GuideProfilePage } from "../GuideProfilePage/GuideProfilePage";
 import { GuideBookingPage } from "../GuideBookingPage/GuideBookingPage";
 import { ScrollToTop } from "../ScrollToTop/ScrollToTop";
-// Up to 6 guests per tour.
-// Maximum duration: 9 hours.
+import { MyProfile } from "../Myprofile/MyProfile";
+
 
 export function App(){
 
@@ -19,6 +18,7 @@ export function App(){
       <Route path="/" element={<Home/>}/>
       <Route path="/guide-profile/:id" element={<GuideProfilePage/>}/>
       <Route path="/guide-booking" element={ <GuideBookingPage/>}/>
+      <Route path = "/my-profile" element = {<MyProfile/>}/>
     </Routes>
         <Footer/>
   </div>)

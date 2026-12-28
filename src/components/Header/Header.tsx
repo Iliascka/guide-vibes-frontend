@@ -16,7 +16,7 @@ const isHomePage = location.pathname === "/";
        { !isHomePage && <SearchForm size={"small"}/>}
     
    
-    <NavLink to="/guide-profile">
+    <NavLink to="/my-profile">
         <img src={profileIcon} alt="guide-vibes-logo" className="header__log" />
     </NavLink>
     </header>)
