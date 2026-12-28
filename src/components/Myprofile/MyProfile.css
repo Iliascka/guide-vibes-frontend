@@ -64,6 +64,12 @@
   padding: 0 32px;
 }
 
+.profile__booking-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
 .profile__booking-text {
   font-family: "Roboto", sans-serif;
   font-weight: 500;
@@ -95,7 +101,7 @@
   gap: 16px;
 }
 .profile__booking-card-img {
-  width: 295px;
+  flex: 0 0 295px;
   height: 234px;
   border-radius: 16px;
 }

@@ -1,8 +1,49 @@
 import pencilIcon from "../../assets/my-profile/pencil.svg"
 import profilePic from "../../assets/my-profile/profile-pic.png"
-import athensPic from "../../assets/my-profile/athens-booking.png"
 import "./MyProfile.css"
-import guideImga from "../../assets/review-users/user3.svg"
+import guideBookinga from "../../assets/my-profile/guideBookinga.svg"
+import guideBookingb from "../../assets/my-profile/guideBookingb.svg"
+import guideBookingc from "../../assets/my-profile/guideBookingc.svg"
+import guideBookingd from "../../assets/my-profile/guideBookingd.svg"
+import athensBookingImage from "../../assets/my-profile/athens-bookingb.png"
+import rhodesBookingImage from "../../assets/top-destinations/rhodes.png"
+import mykonosBookingImage from "../../assets/top-destinations/mykonos.png"
+import creteBookingImage from "../../assets/my-profile/crete-booking.png"
+
+const previoudBookingData = [
+  {
+    location: "Athens",
+    date: "June 9, 2025",
+    name: "Rick",
+    guideImage: guideBookinga,
+    tourImage: athensBookingImage,
+    _id:2
+  },
+  {
+    location: "Rhodes",
+    date: "May 15, 2025",
+    name: "Aisha",
+    guideImage: guideBookingb,
+    tourImage: rhodesBookingImage,
+    _id:2
+  },
+  {
+    location: "Mykonos",
+    date: "April 14, 2025",
+    name: "Lina",
+    guideImage: guideBookingc,
+    tourImage: mykonosBookingImage,
+    _id:3
+  },
+  {
+    location: "Crete",
+    date: "April 2, 2025",
+    name: "Karim",
+    guideImage: guideBookingd,
+    tourImage: creteBookingImage,
+    _id:4
+  },
+]
 
 export function MyProfile () {
    return (
@@ -28,18 +69,21 @@ export function MyProfile () {
           </div>
        <div className="profile__booking-container">
         <h2 className="profile__booking-text">Previous Bookings</h2>
-      <ul className="profile_-booking-card-list">
-        <li className="profile__booking-card">
-            <img src={athensPic} alt="" className="profile__booking-card-img" />
+      <ul className="profile__booking-card-list">
+        {previoudBookingData.map((item)=>
+           <li key={item._id} className="profile__booking-card">
+            <img src={item.tourImage} alt="tour-image" className="profile__booking-card-img" />
             <div className="profile__booking-card-content">
-              <div className="profile__booking-card-content-info"><h3 className="profile__booking-card-title">Athens Tour</h3>
-                <p className="profile__booking-card-date">July 24, 2025</p></div>  
+              <div className="profile__booking-card-content-info"><h3 className="profile__booking-card-title">{item.location} Tour</h3>
+                <p className="profile__booking-card-date">{item.date}</p></div>  
                 <div className="profile__booking-card-footer">
-                    <p className="profile__booking-card-footer-text">Provided by Rick  </p>
-                   <img src={guideImga} alt="guide-" className="profile__booking-card-footer-img" />
+                    <p className="profile__booking-card-footer-text">Provided by {item.name}</p>
+                   <img src={item.guideImage} alt="guide-" className="profile__booking-card-footer-img" />
                 </div>
             </div>
         </li>
+        )}
+     
         </ul>
        </div>
         </section>
