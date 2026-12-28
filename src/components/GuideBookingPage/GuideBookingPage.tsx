@@ -58,6 +58,9 @@ const [bookingBtnText,setBookingBtnText] = useState<ButtonBookingText>({date:sel
     duration:durationTotal,
     participants:selectorTotal
 });
+ const selectionDate = useRef<Date | undefined>(undefined);
+ const selectionDuration = useRef<number>(0)
+
     const handleClosePopUp = () =>{
            setActivePopUp("");
     }
@@ -65,7 +68,7 @@ const [bookingBtnText,setBookingBtnText] = useState<ButtonBookingText>({date:sel
 const handleBookingPopUp = (popUp:PopUpOpenProp) => {
   setActivePopUp(popUp);
 }
- const selectionDate = useRef<Date | undefined>(undefined);
+
     const handleCancelBtn = (popUp:PopUpOpenProp) =>{
         if(popUp === "date"){
             setSelected(selectionDate.current)
@@ -73,8 +76,11 @@ const handleBookingPopUp = (popUp:PopUpOpenProp) => {
             handleClosePopUp();
         }
         if(popUp === "duration"){
-            setBookingBtnText({...bookingBtnText,duration:"0 hours"})
-              setSelectedDuration(0);
+           
+            setSelectedDuration(selectionDuration.current)
+           
+            setBookingBtnText({...bookingBtnText,duration:`${selectionDuration.current} ${selectionDuration.current  === 1 ? "hour" : "hours"}`})
+            
             handleClosePopUp();
      };
         if(popUp === "participants"){
@@ -86,12 +92,14 @@ const handleBookingPopUp = (popUp:PopUpOpenProp) => {
     const handleDoneBtn = (popUp:PopUpOpenProp) =>{ 
         if(popUp === "date" && selected){    
        selectionDate.current = selected;
-           
+    
             setBookingBtnText({...bookingBtnText,date:selected.toLocaleDateString()})
             handleClosePopUp();
              
         }
         if(popUp === "duration" && selectedDuration){
+            selectionDuration.current = selectedDuration
+               console.log("done" + selectionDuration.current);
              setBookingBtnText({...bookingBtnText,duration:durationTotal})
               handleClosePopUp();
      };
