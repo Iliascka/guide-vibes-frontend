@@ -51,8 +51,8 @@ export function MyProfile () {
    return (
     
      <section className="profile ">
-        <LoginModal/>
-        {/* <ProfileModal/> */}
+        {/* <LoginModal/> */}
+        <ProfileModal/>
    <div className="profile__header-container">
        <div className="profile__content">
                 <img

@@ -79,7 +79,6 @@
   margin: 8px 0 0px;
   border-radius: 8px;
   border: 1px solid rgba(33, 33, 33, 0.4);
-
   box-sizing: border-box;
   font-family: "Roboto", sans-serif;
   font-size: 20px;
@@ -148,4 +147,40 @@
   font-size: 14px;
   color: rgb(88, 88, 88);
   cursor: pointer;
+}
+
+.modal__upload-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  margin-top: 8px;
+  border: 1px dashed rgba(33, 33, 33, 0.4);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.modal__input_type_file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.modal__upload-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: rgba(33, 33, 33, 1);
+  font-size: 18px;
+}
+
+.modal__upload-button {
+  padding: 12px 24px;
+  background-color: rgba(33, 33, 33, 0.08);
+  border-radius: 8px;
+  color: rgba(33, 33, 33, 1);
 }
