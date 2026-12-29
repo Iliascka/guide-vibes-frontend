@@ -1,7 +1,10 @@
 import { ModalWithForm } from "../ModalWithForm/ModalWithForm"
-
-export function ProfileModal() {
-    return <ModalWithForm title="Edit Profile">
+type ProfileModalProps = {
+  isOpen:boolean;
+ 
+}
+export function ProfileModal({isOpen,}:ProfileModalProps) {
+    return <ModalWithForm isOpen={isOpen} title="Edit Profile">
          <label className="modal__label"
               >Name
               <input

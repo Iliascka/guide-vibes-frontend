@@ -1,7 +1,13 @@
 import { ModalWithForm } from "../ModalWithForm/ModalWithForm"
 
-export function RegisterModal() {
-    return <ModalWithForm title="Sign up" secondaryBtn="Sign in">
+
+type RegisterModalProps = {
+    isOpen:boolean;
+    onSecondaryButtonClick: () => void;
+}
+
+export function RegisterModal({isOpen,onSecondaryButtonClick}:RegisterModalProps) {
+    return <ModalWithForm isOpen={isOpen} onSecondaryButtonClick={onSecondaryButtonClick} title="Sign up" secondaryBtn="Sign in">
          <label className="modal__label"
               >Name
               <input

@@ -6,6 +6,7 @@ import { Footer } from "../Footer/Footer";
 import { GuideProfilePage } from "../GuideProfilePage/GuideProfilePage";
 import { GuideBookingPage } from "../GuideBookingPage/GuideBookingPage";
 import { ScrollToTop } from "../ScrollToTop/ScrollToTop";
+import { ModalContext } from "../../Context/ModalContext";
 import { MyProfile } from "../Myprofile/MyProfile";
 import { useState } from "react";
 import { LoginModal } from "../LoginModal/LoginModal"
@@ -15,13 +16,13 @@ import { RegisterModal } from "../RegisterModal/RegisterModal"
 
 
 export function App(){
-const [activeModal,setActiveModal] = useState<string>("");
+const [activeModal,setActiveModal] = useState<string>("sign-in");
 
 
 const handleLogin = () => {
   setActiveModal("sign-in");
 }
-const handleRegister = () => {
+const handleSignUp = () => {
   setActiveModal("sign-up");
 }
 const handleProfile = () => {
@@ -32,17 +33,19 @@ setActiveModal("");
 }
 
   return(<div className="page">
+
     <ScrollToTop/>
      <Header/>
-     {/* <RegisterModal  isOpen={activeModal==="sign-up"} /> */}
-     <LoginModal isOpen={activeModal==="sign-in"} onClose={handleCloseModal} />
-     {/* <ProfileModal isOpen={activeModal==="edit-profile"} /> */}
-     
+     <ModalContext.Provider value={handleCloseModal} >
+     <RegisterModal  isOpen={activeModal==="sign-up"}  onSecondaryButtonClick={handleLogin}/>
+     <LoginModal isOpen={activeModal==="sign-in"} onSecondaryButtonClick={handleSignUp}  />
+     <ProfileModal  isOpen={activeModal==="edit-profile"}  />
+     </ModalContext.Provider>
      <Routes>
       <Route path="/" element={<Home/>}/>
       <Route path="/guide-profile/:id" element={<GuideProfilePage/>}/>
       <Route path="/guide-booking" element={ <GuideBookingPage/>}/>
-      <Route path = "/my-profile" element = {<MyProfile/>}/>
+      <Route path = "/my-profile" element = {<MyProfile handleProfile={handleProfile}/>}/>
     </Routes>
         <Footer/>
   </div>)

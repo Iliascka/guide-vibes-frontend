@@ -3,12 +3,12 @@ import { ModalWithForm } from "../ModalWithForm/ModalWithForm"
 
 type LoginModalProps = {
   isOpen:boolean;
-  onClose:() => void
-
+  onSecondaryButtonClick:() => void;
 
 }
-export function LoginModal({isOpen,onClose}:LoginModalProps) {
-    return <ModalWithForm isOpen={isOpen} onClose={onClose}  title="Sign in" secondaryBtn="Sign up">
+
+export function LoginModal({isOpen,onSecondaryButtonClick}:LoginModalProps) {
+    return <ModalWithForm isOpen={isOpen} onSecondaryButtonClick={onSecondaryButtonClick}  title="Sign in" secondaryBtn="Sign up">
     
          <label className="modal__label"
               >Email

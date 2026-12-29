@@ -1,15 +1,21 @@
 import "./ModalWithForm.css"
 import modalCloseLight from "../../assets/modal-close-dark.png"
+import { useContext } from "react"
+import { ModalContext } from "../../Context/ModalContext"
 
 type ModalWithFormProps = {
     children:React.ReactNode;
     secondaryBtn?: string;
     title:string;
     isOpen:boolean;
-    onClose:() => void;
+    onSecondaryButtonClick:() => void;
+
 }
 
-export function ModalWithForm({children,title,secondaryBtn,isOpen,onClose}:ModalWithFormProps){
+
+export function ModalWithForm({children,title,secondaryBtn,isOpen,onSecondaryButtonClick}:ModalWithFormProps){
+  
+const onClose = useContext(ModalContext);
     return(
     <div className={`modal ${isOpen ?  "modal_is-opened" : ""}`}>
         <div className="modal__content">
@@ -21,7 +27,7 @@ export function ModalWithForm({children,title,secondaryBtn,isOpen,onClose}:Modal
               {children}
               <div className="modal__buttons">
              <button className="modal__submit-btn" type="submit">Save</button>
-              {  secondaryBtn && <button
+              {  secondaryBtn && <button onClick={onSecondaryButtonClick}
                   type="button"
                   className="modal__secondary-button"
                 >
