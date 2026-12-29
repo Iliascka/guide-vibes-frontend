@@ -10,10 +10,17 @@
 
 .profile__header-container {
   display: flex;
-  gap: 24px;
   border-bottom: 1px solid rgba(33, 33, 33, 0.2);
   margin: 0;
   padding: 16px 0;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.profile__header {
+  display: flex;
+  gap: 24px;
+  max-width: 420px;
 }
 
 .profile__content {
@@ -21,12 +28,31 @@
   flex-direction: column;
   max-width: 420px;
 }
-.profile__avatar {
-  border-radius: 8px;
+
+.profile__photo {
+  border-radius: 4px;
   width: 190px;
   height: 190px;
   object-fit: cover;
   display: block;
+}
+
+.profile__become-guide {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.profile__become-guide-img {
+  width: 28px;
+  height: 28px;
+}
+
+.profile__become-guide-text {
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  color: rgb(228, 90, 59);
 }
 
 .profile__name {
@@ -72,9 +98,10 @@
 
 .profile__booking-text {
   font-family: "Roboto", sans-serif;
-  font-weight: 400;
+  font-weight: 500;
   font-size: 22px;
   margin: 0;
+  color: rgb(33, 33, 33);
 }
 
 .profile__booking-card {

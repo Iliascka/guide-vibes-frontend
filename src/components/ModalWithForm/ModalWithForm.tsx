@@ -8,7 +8,7 @@ type ModalWithFormProps = {
     secondaryBtn?: string;
     title:string;
     isOpen:boolean;
-    onSecondaryButtonClick:() => void;
+    onSecondaryButtonClick?:() => void;
 
 }
 

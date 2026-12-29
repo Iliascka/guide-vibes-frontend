@@ -9,6 +9,7 @@ import athensBookingImage from "../../assets/my-profile/athens-bookingb.png"
 import rhodesBookingImage from "../../assets/top-destinations/rhodes.png"
 import mykonosBookingImage from "../../assets/top-destinations/mykonos.png"
 import creteBookingImage from "../../assets/my-profile/crete-booking.png"
+import compassIcon from "../../assets/my-profile/compass-icon.svg"
 
 
 const previoudBookingData = [
@@ -56,13 +57,13 @@ export function MyProfile ({handleProfile}:MyProfileProps) {
   
    
    <div className="profile__header-container">
-       <div className="profile__content">
+       <div className="profile__header">
                 <img
-                  className="profile__avatar"
+                  className="profile__photo"
                   src={profilePic}
                   alt="Profile-picture"
                 />
-              </div>
+              
               <div className="profile__content">
                 <h2 className="profile__name">Alex Rivera</h2>
        
@@ -72,6 +73,11 @@ export function MyProfile ({handleProfile}:MyProfileProps) {
                   />
                   Edit Profile
                 </button>
+                </div>
+   </div>
+   <div className="profile__become-guide">
+    <img src={compassIcon} alt="compass-icon" className="profile__become-guide-img" />
+    <p className="profile__become-guide-text">Become a Guide</p>
    </div>
           </div>
        <div className="profile__booking-container">
