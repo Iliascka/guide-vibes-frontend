@@ -16,7 +16,7 @@ import { RegisterModal } from "../RegisterModal/RegisterModal"
 
 
 export function App(){
-const [activeModal,setActiveModal] = useState<string>("sign-in");
+const [activeModal,setActiveModal] = useState<string>("sign-up");
 
 
 const handleLogin = () => {

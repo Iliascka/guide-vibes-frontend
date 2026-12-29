@@ -9,11 +9,11 @@ type ModalWithFormProps = {
     title:string;
     isOpen:boolean;
     onSecondaryButtonClick?:() => void;
-
+    submitBtn?:string;
 }
 
 
-export function ModalWithForm({children,title,secondaryBtn,isOpen,onSecondaryButtonClick}:ModalWithFormProps){
+export function ModalWithForm({children,title,submitBtn,secondaryBtn,isOpen,onSecondaryButtonClick}:ModalWithFormProps){
   
 const onClose = useContext(ModalContext);
     return(
@@ -26,7 +26,7 @@ const onClose = useContext(ModalContext);
             <form className="modal__form">
               {children}
               <div className="modal__buttons">
-             <button className="modal__submit-btn" type="submit">Save</button>
+             <button className="modal__submit-btn" type="submit">{submitBtn ||"Save"}</button>
               {  secondaryBtn && <button onClick={onSecondaryButtonClick}
                   type="button"
                   className="modal__secondary-button"
