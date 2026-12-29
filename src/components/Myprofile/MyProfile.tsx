@@ -9,9 +9,7 @@ import athensBookingImage from "../../assets/my-profile/athens-bookingb.png"
 import rhodesBookingImage from "../../assets/top-destinations/rhodes.png"
 import mykonosBookingImage from "../../assets/top-destinations/mykonos.png"
 import creteBookingImage from "../../assets/my-profile/crete-booking.png"
-import { LoginModal } from "../LoginModal/LoginModal"
-import { ProfileModal } from "../ProfileModal/ProfileModal"
-import { RegisterModal } from "../RegisterModal/RegisterModal"
+
 
 const previoudBookingData = [
   {
@@ -20,7 +18,7 @@ const previoudBookingData = [
     name: "Rick",
     guideImage: guideBookinga,
     tourImage: athensBookingImage,
-    _id:2
+    _id:1
   },
   {
     location: "Rhodes",
@@ -48,13 +46,15 @@ const previoudBookingData = [
   },
 ]
 
-export function MyProfile () {
+type MyProfileProps = {
+  handleProfile:() => void;
+}
+export function MyProfile ({handleProfile}:MyProfileProps) {
    return (
     
      <section className="profile ">
-        <LoginModal/>
-        {/* <RegisterModal/> */}
-        {/* <ProfileModal/> */}
+  
+   
    <div className="profile__header-container">
        <div className="profile__content">
                 <img
@@ -66,7 +66,7 @@ export function MyProfile () {
               <div className="profile__content">
                 <h2 className="profile__name">Alex Rivera</h2>
        
-                <button className="profile__btn-edit" type="button">
+                <button onClick={handleProfile} className="profile__btn-edit" type="button">
                   <img className="profile__btn-edit-icon"
                 src={pencilIcon} alt="pencil-icon"
                   />

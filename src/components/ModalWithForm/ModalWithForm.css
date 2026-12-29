@@ -7,14 +7,14 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  /* background-color: rgba(0, 0, 0, 0.3); */
+  background-color: rgba(0, 0, 0, 0.3);
   background-color: rgba(55, 55, 55, 0.3);
   z-index: 1;
-  /* visibility: hidden; */
-  /* opacity: 0;
+  visibility: hidden;
+  opacity: 0;
   transition:
     visibility 0s ease-in 0.3s,
-    opacity 0.3s ease-in; */
+    opacity 0.3s ease-in;
 }
 
 .modal_is-opened {

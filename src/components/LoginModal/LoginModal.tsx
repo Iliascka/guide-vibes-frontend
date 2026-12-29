@@ -1,7 +1,14 @@
 import { ModalWithForm } from "../ModalWithForm/ModalWithForm"
 
-export function LoginModal() {
-    return <ModalWithForm title="Sign in" secondaryBtn="Sign up">
+
+type LoginModalProps = {
+  isOpen:boolean;
+  onClose:() => void
+
+
+}
+export function LoginModal({isOpen,onClose}:LoginModalProps) {
+    return <ModalWithForm isOpen={isOpen} onClose={onClose}  title="Sign in" secondaryBtn="Sign up">
     
          <label className="modal__label"
               >Email

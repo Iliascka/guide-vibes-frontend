@@ -5,14 +5,16 @@ type ModalWithFormProps = {
     children:React.ReactNode;
     secondaryBtn?: string;
     title:string;
+    isOpen:boolean;
+    onClose:() => void;
 }
 
-export function ModalWithForm({children,title,secondaryBtn}:ModalWithFormProps){
+export function ModalWithForm({children,title,secondaryBtn,isOpen,onClose}:ModalWithFormProps){
     return(
-    <div className="modal">
+    <div className={`modal ${isOpen ?  "modal_is-opened" : ""}`}>
         <div className="modal__content">
             <h2 className="modal__title">{title}</h2>
-            <button  className="modal__close-btn">
+            <button onClick={onClose}  className="modal__close-btn">
               <img src={modalCloseLight} alt="Close" className="modal__close-icon" />
             </button>
             <form className="modal__form">
