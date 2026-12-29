@@ -22,7 +22,6 @@ export function ProfileModal() {
                   type="file"
                   name="profile-picture"
                   id="profile-picture-input"
-                  placeholder="Describe yourself"
                   accept="image/*"
                   required
                 />

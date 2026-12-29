@@ -11,6 +11,7 @@ import mykonosBookingImage from "../../assets/top-destinations/mykonos.png"
 import creteBookingImage from "../../assets/my-profile/crete-booking.png"
 import { LoginModal } from "../LoginModal/LoginModal"
 import { ProfileModal } from "../ProfileModal/ProfileModal"
+import { RegisterModal } from "../RegisterModal/RegisterModal"
 
 const previoudBookingData = [
   {
@@ -51,8 +52,9 @@ export function MyProfile () {
    return (
     
      <section className="profile ">
-        {/* <LoginModal/> */}
-        <ProfileModal/>
+        <LoginModal/>
+        {/* <RegisterModal/> */}
+        {/* <ProfileModal/> */}
    <div className="profile__header-container">
        <div className="profile__content">
                 <img
