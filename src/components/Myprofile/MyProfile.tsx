@@ -44,13 +44,15 @@ const previoudBookingData = [
     guideImage: guideBookingd,
     tourImage: creteBookingImage,
     _id:4
+  
   },
 ]
 
 type MyProfileProps = {
   handleProfile:() => void;
+  handleBecomeGuide:() => void;
 }
-export function MyProfile ({handleProfile}:MyProfileProps) {
+export function MyProfile ({handleProfile,handleBecomeGuide}:MyProfileProps) {
    return (
     
      <section className="profile ">
@@ -75,10 +77,10 @@ export function MyProfile ({handleProfile}:MyProfileProps) {
                 </button>
                 </div>
    </div>
-   <div className="profile__become-guide">
+   <button onClick={handleBecomeGuide}  type="button" className="profile__become-guide">
     <img src={compassIcon} alt="compass-icon" className="profile__become-guide-img" />
     <p className="profile__become-guide-text">Become a Guide</p>
-   </div>
+   </button>
           </div>
        <div className="profile__booking-container">
         <h2 className="profile__booking-text">Previous Bookings</h2>

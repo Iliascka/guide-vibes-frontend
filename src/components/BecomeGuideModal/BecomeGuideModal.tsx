@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { ModalWithForm } from "../ModalWithForm/ModalWithForm";
-import "./BecomeGuideModal.css";
+
 
 type BecomeGuideModalProps = {
   isOpen: boolean;
@@ -52,57 +52,58 @@ export function BecomeGuideModal({ isOpen }: BecomeGuideModalProps) {
   const [featuredTours, setFeaturedTours] =
     useState<FeaturedTour[]>(initialTours);
 
-  const handleLanguageSelect = (language: string) => {
-    if (selectedLanguages.length >= 3) return;
+//   const handleLanguageSelect = (language: string) => {
+//     if (selectedLanguages.length >= 3) return;
 
-    setSelectedLanguages([...selectedLanguages, language]);
-    setIsLanguagesOpen(false);
-  };
+//     setSelectedLanguages([...selectedLanguages, language]);
+//     setIsLanguagesOpen(false);
+//   };
 
-  const handleLanguageRemove = (language: string) => {
-    setSelectedLanguages(
-      selectedLanguages.filter((item) => item !== language)
-    );
-  };
+//   const handleLanguageRemove = (language: string) => {
+//     setSelectedLanguages(
+//       selectedLanguages.filter((item) => item !== language)
+//     );
+//   };
 
-  const handleActivityToggle = (activity: string) => {
-    if (selectedActivities.includes(activity)) {
-      setSelectedActivities(
-        selectedActivities.filter((item) => item !== activity)
-      );
-    } else {
-      setSelectedActivities([...selectedActivities, activity]);
-    }
-  };
+//   const handleActivityToggle = (activity: string) => {
+//     if (selectedActivities.includes(activity)) {
+//       setSelectedActivities(
+//         selectedActivities.filter((item) => item !== activity)
+//       );
+//     } else {
+//       setSelectedActivities([...selectedActivities, activity]);
+//     }
+//   };
 
-  const handleTourNameChange = (index: number, name: string) => {
-    setFeaturedTours((prevTours) =>
-      prevTours.map((tour, i) =>
-        i === index ? { ...tour, name } : tour
-      )
-    );
-  };
+//   const handleTourNameChange = (index: number, name: string) => {
+//     setFeaturedTours((prevTours) =>
+//       prevTours.map((tour, i) =>
+//         i === index ? { ...tour, name } : tour
+//       )
+//     );
+//   };
 
-  const handleTourImageChange = (
-    index: number,
-    file: File | undefined
-  ) => {
-    if (!file) return;
+//   const handleTourImageChange = (
+//     index: number,
+//     file: File | undefined
+//   ) => {
+//     if (!file) return;
 
-    const preview = URL.createObjectURL(file);
+//     const preview = URL.createObjectURL(file);
 
-    setFeaturedTours((prevTours) =>
-      prevTours.map((tour, i) =>
-        i === index ? { ...tour, image: file, preview } : tour
-      )
-    );
-  };
+//     setFeaturedTours((prevTours) =>
+//       prevTours.map((tour, i) =>
+//         i === index ? { ...tour, image: file, preview } : tour
+//       )
+//     );
+//   };
 
   return (
     <ModalWithForm
       isOpen={isOpen}
       title="Become a Guide"
       submitBtn="Create Profile"
+      className="modal__submit-btn_type_become-guide"
     >
       <label className="modal__label">
         Location
@@ -246,21 +247,26 @@ export function BecomeGuideModal({ isOpen }: BecomeGuideModalProps) {
                 />
               </label>
 
-              <label className="modal__label">
-                Tour Photo
-                <input
-                  className="modal__input modal__input_type_file"
-                  type="file"
-                  name={`tour-image-${index + 1}`}
-                  accept="image/*"
-                  onChange={(evt) =>
-                    handleTourImageChange(
-                      index,
-                      evt.target.files?.[0]
-                    )
-                  }
-                />
-              </label>
+          
+<label className="modal__label">
+  Tour Photo
+  <div className="modal__upload-area">
+    <input
+      className="modal__input modal__input_type_file"
+      type="file"
+      name={`tour-image-${index + 1}`}
+      accept="image/*"
+      onChange={(evt) =>
+        handleTourImageChange(index, evt.target.files?.[0])
+      }
+    />
+    <div className="modal__upload-text">
+      Choose an image
+    </div>
+    <span className="modal__upload-button">Browse</span>
+  </div>
+</label>
+
 
               {tour.preview && (
                 <img

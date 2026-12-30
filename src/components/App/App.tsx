@@ -12,6 +12,7 @@ import { useState } from "react";
 import { LoginModal } from "../LoginModal/LoginModal"
 import { ProfileModal } from "../ProfileModal/ProfileModal"
 import { RegisterModal } from "../RegisterModal/RegisterModal"
+import { BecomeGuideModal } from "../BecomeGuideModal/BecomeGuideModal"
 
 
 
@@ -28,6 +29,9 @@ const handleSignUp = () => {
 const handleProfile = () => {
   setActiveModal("edit-profile");
 }
+const handleBecomeGuide = () => {
+  setActiveModal("become-guide");
+}
 const handleCloseModal = () =>{ 
 setActiveModal("");
 }
@@ -40,12 +44,13 @@ setActiveModal("");
      <RegisterModal  isOpen={activeModal==="sign-up"}  onSecondaryButtonClick={handleLogin}/>
      <LoginModal isOpen={activeModal==="sign-in"} onSecondaryButtonClick={handleSignUp}  />
      <ProfileModal  isOpen={activeModal==="edit-profile"}  />
+     <BecomeGuideModal  isOpen={activeModal==="become-guide"}  />
      </ModalContext.Provider>
      <Routes>
       <Route path="/" element={<Home/>}/>
       <Route path="/guide-profile/:id" element={<GuideProfilePage/>}/>
       <Route path="/guide-booking" element={ <GuideBookingPage/>}/>
-      <Route path = "/my-profile" element = {<MyProfile handleProfile={handleProfile}/>}/>
+      <Route path = "/my-profile" element = {<MyProfile handleProfile={handleProfile} handleBecomeGuide={handleBecomeGuide}/>}/>
     </Routes>
         <Footer/>
   </div>)
