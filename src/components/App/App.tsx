@@ -6,7 +6,7 @@ import { Footer } from "../Footer/Footer";
 import { GuideProfilePage } from "../GuideProfilePage/GuideProfilePage";
 import { GuideBookingPage } from "../GuideBookingPage/GuideBookingPage";
 import { ScrollToTop } from "../ScrollToTop/ScrollToTop";
-import { ModalContext } from "../../Context/ModalContext";
+import { ModalContext } from "../../contexts/ModalContext";
 import { MyProfile } from "../Myprofile/MyProfile";
 import { useState } from "react";
 import { LoginModal } from "../LoginModal/LoginModal"

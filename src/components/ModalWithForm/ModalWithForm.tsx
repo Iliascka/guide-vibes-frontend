@@ -1,7 +1,8 @@
 import "./ModalWithForm.css"
 import modalCloseLight from "../../assets/modal-close-dark.png"
 import { useContext } from "react"
-import { ModalContext } from "../../Context/ModalContext"
+import { ModalContext } from "../../contexts/ModalContext"
+import { useModalClose } from "../../hooks/useModalClose"
 
 type ModalWithFormProps = {
     children:React.ReactNode;
@@ -17,8 +18,11 @@ type ModalWithFormProps = {
 export function ModalWithForm({children,title,submitBtn,secondaryBtn,isOpen,onSecondaryButtonClick,className}:ModalWithFormProps){
   
 const onClose = useContext(ModalContext);
+const {handleOverlayClick} = useModalClose(isOpen,onClose);
+
+
     return(
-    <div className={`modal ${isOpen ?  "modal_is-opened" : ""}`}>
+    <div onClick={handleOverlayClick} className={`modal ${isOpen ?  "modal_is-opened" : ""}`}>
         <div className="modal__content modal__content_type_become-guide">
             <h2 className="modal__title">{title}</h2>
             <button onClick={onClose}  className="modal__close-btn">

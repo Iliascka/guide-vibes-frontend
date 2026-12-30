@@ -44,6 +44,7 @@
   background-color: transparent;
   border: none;
   cursor: pointer;
+  outline: none;
 }
 
 .profile__become-guide-img {
@@ -80,6 +81,7 @@
   cursor: pointer;
   align-items: center;
   padding: 0;
+  outline: none;
 }
 
 .profile__btn-edit:hover {

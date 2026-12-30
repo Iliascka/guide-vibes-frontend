@@ -71,6 +71,7 @@
   box-sizing: border-box;
   padding: 0;
   justify-content: center;
+  gap: 32px;
 }
 
 .modal__input {
@@ -88,7 +89,6 @@
 }
 
 .modal__label {
-  margin-bottom: 32px;
   font-family: "Roboto", sans-serif;
   font-weight: 500;
   font-size: 18px;
@@ -291,15 +291,17 @@
   border-radius: 8px;
   display: flex;
   flex-direction: column;
+  gap: 32px;
 }
 
 .modal__tour-preview {
   display: block;
-  width: 100%;
+  max-width: 200px;
   max-height: 180px;
   object-fit: cover;
   border-radius: 8px;
   margin-top: 12px;
+  align-self: center;
 }
 
 .modal__submit-btn_type_become-guide {

@@ -46,57 +46,53 @@ const initialTours: FeaturedTour[] = [
 ];
 
 export function BecomeGuideModal({ isOpen }: BecomeGuideModalProps) {
+  // Stores the languages selected by the user
   const [selectedLanguages, setSelectedLanguages] = useState<string[]>([]);
+  // Controls the visibility of the languages dropdown
   const [isLanguagesOpen, setIsLanguagesOpen] = useState(false);
+  // Stores the activities selected by the user
   const [selectedActivities, setSelectedActivities] = useState<string[]>([]);
-  const [featuredTours, setFeaturedTours] =
-    useState<FeaturedTour[]>(initialTours);
+  // Stores the three featured tours, including their names and images
+  const [featuredTours, setFeaturedTours] = useState<FeaturedTour[]>(initialTours);
 
-//   const handleLanguageSelect = (language: string) => {
-//     if (selectedLanguages.length >= 3) return;
+const handleLanguageSelect = (language:string) => {
+  if(selectedLanguages.length >=5) return;
+  setSelectedLanguages([...selectedLanguages,language]);
+  setIsLanguagesOpen(false);
+}
 
-//     setSelectedLanguages([...selectedLanguages, language]);
-//     setIsLanguagesOpen(false);
-//   };
+const handleLanguageRemove = (language:string) => {
+  setSelectedLanguages(selectedLanguages.filter((item)=> item !== language));
+}
 
-//   const handleLanguageRemove = (language: string) => {
-//     setSelectedLanguages(
-//       selectedLanguages.filter((item) => item !== language)
-//     );
-//   };
 
-//   const handleActivityToggle = (activity: string) => {
-//     if (selectedActivities.includes(activity)) {
-//       setSelectedActivities(
-//         selectedActivities.filter((item) => item !== activity)
-//       );
-//     } else {
-//       setSelectedActivities([...selectedActivities, activity]);
-//     }
-//   };
+const handleActivityToggle = (activity:string) => {
+  if(selectedActivities.includes(activity)){
+    setSelectedActivities(
+    selectedActivities.filter((item) => item !== activity))
+  }else{
+    setSelectedActivities([...selectedActivities,activity])
+  }
+}
 
-//   const handleTourNameChange = (index: number, name: string) => {
-//     setFeaturedTours((prevTours) =>
-//       prevTours.map((tour, i) =>
-//         i === index ? { ...tour, name } : tour
-//       )
-//     );
-//   };
 
-//   const handleTourImageChange = (
-//     index: number,
-//     file: File | undefined
-//   ) => {
-//     if (!file) return;
+const handleTourNameChange = (index:number,name:string) => {
+setFeaturedTours((prevTours)=>
+prevTours.map((tour,i)=>
+i === index ? {...tour,name} :tour
+)
+)
+}
 
-//     const preview = URL.createObjectURL(file);
+ const handleTourImageChange = (index:number,file:File | undefined) => {
+  if(!file) return;
+  const preview = URL.createObjectURL(file);
+  setFeaturedTours((prevTours) =>
+  prevTours.map((tour,i)=>
+  i === index ? {...tour, image:file,preview}:tour))
+ }
 
-//     setFeaturedTours((prevTours) =>
-//       prevTours.map((tour, i) =>
-//         i === index ? { ...tour, image: file, preview } : tour
-//       )
-//     );
-//   };
+
 
   return (
     <ModalWithForm
@@ -141,7 +137,7 @@ export function BecomeGuideModal({ isOpen }: BecomeGuideModalProps) {
                     className="modal__language-option"
                     type="button"
                     key={language}
-                    disabled={selectedLanguages.length >= 3}
+                    disabled={selectedLanguages.length >= 5}
                     onClick={() => handleLanguageSelect(language)}
                   >
                     {language}
@@ -266,7 +262,6 @@ export function BecomeGuideModal({ isOpen }: BecomeGuideModalProps) {
     <span className="modal__upload-button">Browse</span>
   </div>
 </label>
-
 
               {tour.preview && (
                 <img
