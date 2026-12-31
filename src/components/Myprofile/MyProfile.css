@@ -1,0 +1,171 @@
+.profile {
+  display: flex;
+  flex-direction: column;
+  padding: 34px 0 20px;
+  gap: 20px;
+  max-width: 862px;
+  margin: 0 auto 16px;
+  gap: 16px;
+}
+
+.profile__header-container {
+  display: flex;
+  border-bottom: 1px solid rgba(33, 33, 33, 0.2);
+  margin: 0;
+  padding: 16px 0;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.profile__header {
+  display: flex;
+  gap: 24px;
+  max-width: 420px;
+}
+
+.profile__content {
+  display: flex;
+  flex-direction: column;
+  max-width: 420px;
+}
+
+.profile__photo {
+  border-radius: 4px;
+  width: 190px;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.profile__become-guide {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+}
+
+.profile__become-guide-img {
+  width: 28px;
+  height: 28px;
+}
+
+.profile__become-guide-text {
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  color: rgb(228, 90, 59);
+}
+
+.profile__name {
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  margin: 0 0 12px;
+  font-size: 32px;
+  color: rgb(33, 33, 33);
+}
+
+.profile__btn-edit {
+  background: none;
+  border: none;
+  display: flex;
+  gap: 8px;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  opacity: 0.7;
+  transition: opacity 0.3s ease-in-out;
+  color: rgba(33, 33, 33, 1);
+  cursor: pointer;
+  align-items: center;
+  padding: 0;
+  outline: none;
+}
+
+.profile__btn-edit:hover {
+  opacity: 1;
+}
+
+.profile__booking-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 32px;
+}
+
+.profile__booking-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.profile__booking-text {
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-size: 22px;
+  margin: 0;
+  color: rgb(33, 33, 33);
+}
+
+.profile__booking-card {
+  max-width: 799px;
+  background-color: #fcfcfc;
+  padding: 24px;
+  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.2);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.profile__booking-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  width: 100%;
+}
+
+.profile__booking-card-content-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.profile__booking-card-img {
+  flex: 0 0 295px;
+  height: 234px;
+  border-radius: 16px;
+}
+
+.profile__booking-card-title {
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  font-size: 32px;
+  color: rgb(33, 33, 33);
+}
+
+.profile__booking-card-date {
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  color: rgb(66, 66, 66);
+}
+
+.profile__booking-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile__booking-card-footer-text {
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  color: rgb(66, 66, 66);
+}
+
+.profile__booking-card-footer-img {
+  width: 62px;
+  height: 62px;
+}

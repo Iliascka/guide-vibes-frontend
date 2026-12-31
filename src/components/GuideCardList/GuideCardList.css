@@ -1,0 +1,38 @@
+.guide-card-list {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.guide-card-list__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.guide-card-list__title {
+  margin: 0 0 16px 0;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  color: #000000;
+}
+
+@media screen and (max-width: 1220px) {
+  .guide-card-list {
+    max-width: 904px;
+  }
+}
+@media screen and (max-width: 921px) {
+  .guide-card-list {
+    max-width: 592px;
+  }
+}
+
+@media screen and (max-width: 590px) {
+  .guide-card-list {
+    max-width: 280px;
+  }
+}

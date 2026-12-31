@@ -1,0 +1,401 @@
+.booking-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  font-family: "Roboto", sans-serif;
+  padding: 18px 24px 208px;
+}
+
+.booking-page__date-modal,
+.booking-page__duration-modal,
+.booking-page__participant-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: #ffffff;
+  position: absolute;
+  top: 152px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 8px;
+  margin: 0 auto;
+  box-shadow: 0 8px 24px 8px rgba(0, 0, 0, 0.2);
+  display: none;
+}
+
+.booking-page__date-modal--visible {
+  display: flex;
+}
+.booking-page__duration-modal--visible {
+  display: flex;
+}
+.booking-page__participant-modal--visible {
+  display: flex;
+}
+
+.booking-page__modal-footer-hint {
+  margin: 0 0 8px 0;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  color: #777777;
+  font-size: 14px;
+  color: #777777;
+}
+
+.bookin-page__duration-modal-text {
+  font-family: "Roboto", sans-serif;
+  align-self: flex-start;
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(255, 131, 16);
+  background-color: #fff3e5;
+  padding: 5px 8px;
+  width: fit-content;
+  border-radius: 6px;
+  min-width: 64px;
+}
+
+.booking-page__container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 800px;
+  padding: 16px 32px 45px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  position: relative;
+  box-shadow: 0 8px 24px 4px rgba(0, 0, 0, 0.08);
+}
+
+.booking-page__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.booking-page__guide-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.booking-page__rate {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.booking-page__info {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.booking-page__price-info {
+  display: flex;
+  align-items: center;
+}
+
+.booking-page__price {
+  color: rgba(33, 33, 33, 0.897);
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.booking-page__price-unit {
+  color: rgba(66, 66, 66, 0.884);
+  font-size: 20px;
+  line-height: 1.2;
+  margin: 0 0 0 2px;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+}
+
+.booking-page__guide-profile-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.booking-page__review {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  align-self: flex-end;
+}
+
+.booking-page__review-text {
+  color: #777777;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.booking-page__img {
+  display: block;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.booking-page__btns {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  width: 100%;
+  margin: 0 0 40px 0;
+}
+
+.booking-page__date-button,
+.booking-page__duration-button,
+.booking-page__participants-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 530px;
+  min-height: 40px;
+  padding: 10px 14px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  background-color: #f7f7f7;
+  color: #212121;
+  font-family: "Roboto", sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 32px;
+  text-align: left;
+  cursor: pointer;
+}
+/* .booking-page__duration-button-active {
+  border: 2px solid orange;
+  box-shadow: 0 8px 24px 8px rgba(0, 0, 0, 0.2);
+} */
+
+.booking-page__chevron-icon {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 15px;
+  margin-left: auto;
+}
+
+.booking-page__date-icon,
+.booking-page__participants-icon,
+.booking-page__duration-icon {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.booking-page__submit-btn {
+  align-self: center;
+  width: 100%;
+  max-width: 360px;
+  padding: 14px 32px;
+  border: 0;
+  border-radius: 8px;
+  background-color: rgb(255, 173, 51);
+  color: rgb(33, 33, 33);
+  font-family: "Roboto", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  text-align: center;
+  cursor: pointer;
+}
+.booking-page__submit-btn--disabled {
+  align-self: center;
+  width: 100%;
+  max-width: 360px;
+  padding: 14px 32px;
+  border: 0;
+  border-radius: 8px;
+  background-color: rgb(255, 173, 51, 0.5);
+  color: rgb(33, 33, 33, 0.6);
+  font-family: "Roboto", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Laptop */
+@media screen and (max-width: 850px) {
+  .booking-page {
+    padding: 16px 24px 208px;
+  }
+
+  .booking-page__date-modal,
+  .booking-page__duration-modal,
+  .booking-page__participant-modal {
+    top: 148px;
+  }
+
+  .booking-page__container {
+    gap: 10px;
+    max-width: 650px;
+    padding: 16px 16px 45px;
+  }
+
+  .booking-page__btns {
+    gap: 10px;
+  }
+
+  .booking-page__date-button,
+  .booking-page__duration-button,
+  .booking-page__participants-button {
+    min-width: 175px;
+    padding: 10px 8px;
+    font-size: 18px;
+  }
+
+  .booking-page__chevron-icon {
+    height: 12px;
+  }
+
+  .booking-page__date-icon,
+  .booking-page__participants-icon,
+  .booking-page__duration-icon {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+  }
+}
+
+/* Tablet */
+@media screen and (max-width: 620px) {
+  .booking-page__date-modal {
+    top: 133px;
+    max-width: 400px;
+  }
+
+  .booking-page__duration-modal {
+    padding: 12px 16px;
+    top: 197px;
+    max-width: 400px;
+  }
+
+  .booking-page__participant-modal {
+    top: 261px;
+    max-width: 400px;
+  }
+
+  .booking-page__img {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .booking-page__container {
+    padding: 16px 16px 30px;
+  }
+
+  .booking-page__btns {
+    flex-direction: column;
+    margin: 0 0 20px 0;
+  }
+
+  .booking-page__date-button,
+  .booking-page__duration-button,
+  .booking-page__participants-button {
+    max-width: 400px;
+    padding: 10px 14px;
+  }
+
+  .booking-page__info {
+    font-size: 20px;
+  }
+
+  .booking-page__price {
+    font-size: 19px;
+  }
+
+  .booking-page__price-unit {
+    font-size: 16px;
+  }
+
+  .booking-page__review-text {
+    font-size: 16px;
+  }
+  .booking-page__rating-stars {
+    --stars-rating-size: 20px !important;
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 487px) {
+  .booking-page__date-modal {
+    top: 162px;
+    max-width: 270px;
+    padding: 12px 10px;
+  }
+
+  .booking-page__duration-modal {
+    top: 222px;
+    max-width: 270px;
+    padding: 12px 10px;
+  }
+
+  .booking-page__participant-modal {
+    top: 282px;
+    max-width: 270px;
+    padding: 12px 10px;
+  }
+
+  .booking-page__date-button,
+  .booking-page__duration-button,
+  .booking-page__participants-button {
+    max-width: 270px;
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .booking-page__header {
+    flex-direction: column;
+    gap: 0px;
+  }
+
+  .booking-page__submit-btn {
+    padding: 12px 8px;
+    white-space: nowrap;
+  }
+
+  .booking-page__container {
+    padding: 10px 16px 30px;
+  }
+
+  .booking-page__info {
+    font-size: 17px;
+  }
+
+  .booking-page__price {
+    font-size: 16px;
+  }
+
+  .booking-page__price-unit {
+    font-size: 14px;
+  }
+
+  .booking-page__review-text {
+    font-size: 14px;
+  }
+
+  .booking-page__rating-stars {
+    --stars-rating-size: 18px !important;
+  }
+}
