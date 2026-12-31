@@ -19,8 +19,9 @@ import { GuideResults } from "../GuideResultsPage/GuideResultsPage";
 
 
 export function App(){
-const [activeModal,setActiveModal] = useState<string>("sign-up");
-const [guideKeyword,setGuideKeyword] = useState<string>("Athens");
+const [activeModal,setActiveModal] = useState<string>("");
+const [guideKeyword,setGuideKeyword] = useState<string>("");
+const [submittedGuideKeyword,setSubmittedGuideKeyword] = useState<string>("");
 
 const handleLogin = () => {
   setActiveModal("sign-in");
@@ -39,14 +40,13 @@ setActiveModal("");
 }
 
 const handleKeyword = (keyword:string) => {
-  setGuideKeyword(keyword)
+  setSubmittedGuideKeyword(keyword)
 };
-console.log(guideKeyword)
+console.log(submittedGuideKeyword);
 
   return(<div className="page">
-
     <ScrollToTop/>
-      <GuideKeywordSearch.Provider value={{guideKeyword,setGuideKeyword,handleKeyword}}>
+      <GuideKeywordSearch.Provider value={{guideKeyword,submittedGuideKeyword,setGuideKeyword,handleKeyword}}>
      <Header/>
      <ModalContext.Provider value={handleCloseModal} >
      <RegisterModal  isOpen={activeModal==="sign-up"}  onSecondaryButtonClick={handleLogin}/>

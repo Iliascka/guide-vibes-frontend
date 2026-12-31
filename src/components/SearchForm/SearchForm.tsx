@@ -2,6 +2,7 @@ import searchIcon from "../../assets/search-icon.svg"
 import { NavLink } from "react-router-dom";
 import { useContext } from "react"
 import { GuideKeywordSearch } from "../../contexts/GuideKeywordSearch";
+import { useNavigate } from "react-router-dom";
 import "./SearchForm.css"
 
 
@@ -9,6 +10,7 @@ export function SearchForm ({size = "default"}:{
   size?:"default" | "small"
 }) {
 
+  const navigate = useNavigate();
 const {guideKeyword,setGuideKeyword,handleKeyword} = useContext(GuideKeywordSearch)
 const handleChange = (evt:React.ChangeEvent<HTMLInputElement>) =>{
   setGuideKeyword(evt.target.value);
@@ -16,11 +18,16 @@ const handleChange = (evt:React.ChangeEvent<HTMLInputElement>) =>{
 
   const handleSubmit = (evt:React.SubmitEvent<HTMLFormElement>) => {
  evt.preventDefault();
+ console.log("Hello first");
  if(!guideKeyword.trim()){
   return;
  }
+ console.log("Hello second");
+ console.log(guideKeyword);
  handleKeyword(guideKeyword);
+ navigate("/guide-results");
   }
+
 
   
     return(   
@@ -39,9 +46,9 @@ const handleChange = (evt:React.ChangeEvent<HTMLInputElement>) =>{
         />
           
       </label>
-      <NavLink to="guide-results" >
+    
       <button className={`search-form__button search-form__button--${size}` }type="submit">Search</button>
-    </NavLink>
+  
     </form>)
  
 }
