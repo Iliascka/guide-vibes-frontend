@@ -1,7 +1,8 @@
 import type {Guide} from "../components/GuideCard/GuideCard"
 
 export const guides: Guide[] = [{name:"Nancy",
-    id:1,location:"Athens",
+    id:1,
+    location:"Athens",
   description:"I keep things simple: good company, cool places, and some fun along the way.",
   hourlyRate:40,
   languages:["English","Spanish"],
