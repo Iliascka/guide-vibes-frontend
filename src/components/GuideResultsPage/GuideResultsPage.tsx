@@ -6,12 +6,25 @@ import { guides } from "../../guideData/guideData";
     
    export  function GuideResults() {
 const {submittedGuideKeyword} = useContext(GuideKeywordSearch);
+let keywordTrim = "";
+let keywordFinal = "";
 
-        return <section className="guide-card-list">
-              <h2 className="guide-results__title">Search results for name  - 1 result found</h2>
+if(submittedGuideKeyword.length > 3){
+  keywordTrim = submittedGuideKeyword.trim();
+keywordFinal =  keywordTrim[0]?.toUpperCase() + keywordTrim.slice(1).toLowerCase();
+
+}
+
+const filteredList =  keywordFinal.length > 3 ? guides.filter((item) => item.location === keywordFinal ) : [];
+
+      return <section className="guide-card-list">
+              <h2 className="guide-results__title">Search  for {keywordFinal}  - {filteredList.length} {filteredList.length === 1 ? "result" : "results"} found</h2>
               <ul className="guide-card-list__items">
-            {guides.filter((item)=> item.location === submittedGuideKeyword).map((guide) => <GuideCard key={guide.id} guide={guide}/>)}
+            {filteredList.map((guide) => <GuideCard key={guide.id} guide={guide}/>)}
               </ul>
-              <h2 className="guide-results__footer-text">View More or No more results</h2>
+              <h2 className="guide-results__footer-text">{`  ${filteredList.length > 6 ?  "View More" : "No more results" }`}</h2>
               </section>
-    }
+}
+
+  
+    

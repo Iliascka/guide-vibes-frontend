@@ -54,5 +54,19 @@ id:2,
   profileDescriptionA:"Daniel loves sharing the architecture, local food, and hidden corners that make Crete so special.",
   profileDescriptionB:"He enjoys creating relaxed and personal experiences, combining interesting stories with genuine local recommendations.",
   profileDescriptionC:"Fluent in English, Spanish, and French, Daniel is passionate about helping guests discover Crete together.",
+},
+  {
+  name: "Daniel",
+  id:5,
+  location: "Santorini",
+  description:
+    "I'm passionate about architecture, local food, and discovering the hidden corners of Crete. Let's explore the city together!",
+  hourlyRate: 45,
+  languages: ["English", "Spanish", "French"],
+  cover: "https://images.unsplash.com/photo-1575237402880-4b496a83ae04?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  profilePhoto: "https://plus.unsplash.com/premium_photo-1709311427600-e35ad9cc6244?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  profileDescriptionA:"Daniel loves sharing the architecture, local food, and hidden corners that make Crete so special.",
+  profileDescriptionB:"He enjoys creating relaxed and personal experiences, combining interesting stories with genuine local recommendations.",
+  profileDescriptionC:"Fluent in English, Spanish, and French, Daniel is passionate about helping guests discover Crete together.",
 }
 ]
