@@ -1,0 +1,16 @@
+.guide-results__title {
+  font-family: "Roboto", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  text-align: center;
+  margin: 40px 0;
+  color: rgb(33, 33, 33);
+}
+.guide-results__footer-text {
+  font-family: "Roboto", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  text-align: center;
+  margin: 40px 0;
+  color: rgb(33, 33, 33, 0.7);
+}
