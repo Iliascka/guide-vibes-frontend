@@ -13,7 +13,7 @@ import tanslationIcon from "../../assets/activity-icons/tanslation-icon.svg";
 import theatreIcon from "../../assets/activity-icons/theatre'-icon.svg";
 import { TourGallery } from "./TourGallery/TourGallery";
 import { ReviewCardList } from "./ReviewCardsList/ReviewCardList";
-import {guides} from "../GuideCardList/GuideCardList"
+import { guides } from "../../guideData/guideData";
 
 
 

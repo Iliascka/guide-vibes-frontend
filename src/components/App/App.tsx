@@ -13,12 +13,13 @@ import { LoginModal } from "../LoginModal/LoginModal"
 import { ProfileModal } from "../ProfileModal/ProfileModal"
 import { RegisterModal } from "../RegisterModal/RegisterModal"
 import { BecomeGuideModal } from "../BecomeGuideModal/BecomeGuideModal"
-
+import { guides } from "../../guideData/guideData";
+import { GuideResults } from "../GuideResultsPage/GuideResultsPage";
 
 
 export function App(){
 const [activeModal,setActiveModal] = useState<string>("sign-up");
-
+const [guideResults,setGuideResults] = useState([]);
 
 const handleLogin = () => {
   setActiveModal("sign-in");
@@ -36,6 +37,10 @@ const handleCloseModal = () =>{
 setActiveModal("");
 }
 
+// const handleKeyword = () {
+  
+// }
+
   return(<div className="page">
 
     <ScrollToTop/>
@@ -51,6 +56,7 @@ setActiveModal("");
       <Route path="/guide-profile/:id" element={<GuideProfilePage/>}/>
       <Route path="/guide-booking" element={ <GuideBookingPage/>}/>
       <Route path = "/my-profile" element = {<MyProfile handleProfile={handleProfile} handleBecomeGuide={handleBecomeGuide}/>}/>
+      <Route path = "/guide-results" element = {<GuideResults/>}/>
     </Routes>
         <Footer/>
   </div>)

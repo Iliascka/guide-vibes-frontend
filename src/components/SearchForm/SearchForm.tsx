@@ -1,4 +1,5 @@
 import searchIcon from "../../assets/search-icon.svg"
+import { NavLink } from "react-router-dom";
 import "./SearchForm.css"
 
 
@@ -22,8 +23,9 @@ export function SearchForm ({size = "default"}:SearchFormProps) {
         />
           
       </label>
+      <NavLink to="guide-results" >
       <button className={`search-form__button search-form__button--${size}` }type="submit">Search</button>
-    
+    </NavLink>
     </form>)
  
 }
